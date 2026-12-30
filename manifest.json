@@ -1,6 +1,6 @@
 {
- "name": "座位で診る心不全の頚静脈100",
- "short_name": "頚静脈100",
+ "name": "座位で診る心不全の頚静脈図鑑",
+ "short_name": "頚静脈図鑑",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

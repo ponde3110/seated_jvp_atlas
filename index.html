@@ -2,10 +2,10 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>座位で診る心不全の頚静脈100</title>
+<title>座位で診る心不全の頚静脈図鑑</title>
 <meta name="description" content="座位で見える内頚静脈の拍動を、スワイプで次々に見て目を慣らす、医療者向けの無料アプリ（100本・無音・日本語／英語）。">
-<meta property="og:title" content="座位で診る心不全の頚静脈100">
-<meta property="og:description" content="Heart Failure JVP 100: Seated. スワイプで見る内頚静脈の拍動100本">
+<meta property="og:title" content="座位で診る心不全の頚静脈図鑑">
+<meta property="og:description" content="Heart Failure JVP Atlas: Seated. スワイプで見る内頚静脈の拍動100本">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ponde3110.github.io/heart_failure_jvp100/">
 <meta property="og:image" content="https://ponde3110.github.io/heart_failure_jvp100/icon.png">
@@ -217,11 +217,11 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
     {id:'100', ja:['吸気・両上肢挙上','慢性左心不全の増悪疑い。二峰性の陥凹が吸気で隆起に変化。両手を挙げると襟で頚部が隠れるため、挙上は左手だけに'], en:['Inspiration, both arms raised','Suspected worsening left HF. Double descents turn outward on inspiration. Raising both arms lets the collar hide the neck.']}
   ];
   var TEXT = {
-    ja:{title:'座位で診る心不全の頚静脈100',n1:'座位で診る心不全の',n2:'頚静脈',hint:'スワイプで次へ',turn:'スマホを縦にしてください',list:'一覧',show:'解説を表示',mix:'順番をランダムにする',unmix:'元の順番に戻す',sep:'／',
+    ja:{title:'座位で診る心不全の頚静脈図鑑',n1:'座位で診る心不全の',n2:'頚静脈',n3:'図鑑',hint:'スワイプで次へ',turn:'スマホを縦にしてください',list:'一覧',show:'解説を表示',mix:'順番をランダムにする',unmix:'元の順番に戻す',sep:'／',
       about:[['作成者','2027年　川﨑達也\n松下記念病院（大阪）\n身体所見普及委員会代表\nフィジカル広場LIVE主催','https://physical-square-live.peatix.com/'],
         ['友達に紹介','カメラで読み取ると、このアプリが開きます。','https://ponde3110.github.io/heart_failure_jvp100/','qr.png'],
         ['免責事項ほか','動画はすべて、ご本人からオンライン公開の同意を得て掲載しています。無断転載・二次利用はご遠慮ください。\n頚静脈所見の解釈は必ずしも一義的ではないため、本アプリに掲載された情報に基づいて生じたいかなる損害についても、一切の責任を負いかねます。']]},
-    en:{title:'Heart Failure JVP 100: Seated',n1:'HF, Seated',n2:'JVP',hint:'Swipe up for next',turn:'Please turn your phone upright',list:'All videos',show:'Show notes',mix:'Random order',unmix:'Restore order',sep:'/',
+    en:{title:'Heart Failure JVP Atlas: Seated',n1:'HF, Seated',n2:'JVP',n3:'Atlas',hint:'Swipe up for next',turn:'Please turn your phone upright',list:'All videos',show:'Show notes',mix:'Random order',unmix:'Restore order',sep:'/',
       about:[['Created by','Tatsuya Kawasaki, 2027\nMatsushita Memorial Hospital, Japan\nChair, Physical Exam Promotion Committee\nHost of Physical Square LIVE','https://physical-square-live.peatix.com/'],
         ['Share with friends','Scan with a camera to open this app.','https://ponde3110.github.io/heart_failure_jvp100/','qr.png'],
         ['Disclaimer and permissions','All patients consented to online publication. Please do not repost or reuse the videos without permission.\nInterpretation of jugular venous findings is not always definitive. We assume no liability for any damages arising from information provided in this application.']]}
@@ -318,22 +318,28 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
     var m=c.measureText(t), ok=typeof m.actualBoundingBoxAscent==='number';
     return {l:ok?-m.actualBoundingBoxLeft/100:0, r:(ok?m.actualBoundingBoxRight:m.width)/100, a:ok?m.actualBoundingBoxAscent/100:.75, d:ok?m.actualBoundingBoxDescent/100:0};
   }
-  function drawMark(t1,t2){
-    var H=44, body=35.4, n=.93, gap=5, p=ink(t1,700), q=ink(t2,900), z=ink('100',900), D=.88, px=.3, py=.2, sp=.24;
-    var bw=(z.r-z.l)*D+px*2, bh=(z.a+z.d)*D+py*2, w2=(q.r-q.l)+sp+bw, k=n*(p.a+p.d)/(p.r-p.l);
+  /* 「図鑑」を載せる小さな本: 裏表紙、紙の束、表紙、背の順に重ねる */
+  function book(x,y,w,h,v){
+    function R(a,b,c,d,r,f){return '<rect x="'+a.toFixed(2)+'" y="'+b.toFixed(2)+'" width="'+c.toFixed(2)+'" height="'+d.toFixed(2)+'" rx="'+r+'" fill="'+f+'"/>';}
+    return R(x,y+1,w+2.6,h+2.6,3,'#7d1a0e')+R(x+1,y+1,w+.6,h+1.4,1.5,'#fff3dc')+R(x,y,w,h,2.5,'#c8321f')+
+      R(x,y,v,h,2,'#8f2012')+R(x+v,y+.6,.9,h-1.2,0,'#f3c96b');
+  }
+  function drawMark(t1,t2,t3){
+    var H=44, body=35.4, n=.93, gap=5, p=ink(t1,700), q=ink(t2,900), z=ink(t3,900), D=.86, px=.24, py=.2, sp=.26, sv=.2;
+    var bw=(z.r-z.l)*D+px*2+sv, bh=(z.a+z.d)*D+py*2, w2=(q.r-q.l)+sp+bw, k=n*(p.a+p.d)/(p.r-p.l);
     var h2=Math.max(bh,q.a+q.d), s=(body-gap)/(h2+w2*k), W=s*w2, f=n*W/(p.r-p.l), top=(H-body)/2, mid=H-top-s*h2/2;
     var by=mid+s*(q.a-q.d)/2, bx=W-s*bw, zy=mid+s*D*(z.a-z.d)/2;
     function T(x,y,size,wt,t){return '<text x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" font-size="'+size.toFixed(2)+'" font-weight="'+wt+'" fill="#fff">'+t+'</text>';}
     var m=$('mark'); m.setAttribute('width',W.toFixed(1)); m.setAttribute('viewBox','0 0 '+W.toFixed(1)+' '+H);
     m.innerHTML=T(-p.l*f,top+p.a*f,f,700,t1)+T(-q.l*s,by,s,900,t2)+
-      '<rect x="'+bx.toFixed(2)+'" y="'+(mid-s*bh/2).toFixed(2)+'" width="'+(s*bw).toFixed(2)+'" height="'+(s*bh).toFixed(2)+'" rx="5" fill="#c8321f"/>'+
-      T(bx+s*bw/2,zy,s*D,900,'100').replace('<text','<text text-anchor="middle"');
+      book(bx,mid-s*bh/2,s*bw,s*bh,s*sv)+
+      T(bx+s*(sv+bw)/2,zy,s*D,900,t3).replace('<text','<text text-anchor="middle"');
   }
   function setLang(l){
     lang=l; save('jvp-lang',l); document.documentElement.lang=l; document.title=TEXT[l].title;
     $('ja').setAttribute('aria-pressed',l==='ja'); $('en').setAttribute('aria-pressed',l==='en');
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'),function(n){n.textContent=TEXT[l][n.getAttribute('data-t')];});
-    drawMark(TEXT[l].n1,TEXT[l].n2); $('name').setAttribute('aria-label',TEXT[l].title);
+    drawMark(TEXT[l].n1,TEXT[l].n2,TEXT[l].n3); $('name').setAttribute('aria-label',TEXT[l].title);
     var a=$('about'); a.innerHTML='';
     TEXT[l].about.forEach(function(x){
       if(x[0]){var h=document.createElement('h3'); h.textContent=x[0]; a.appendChild(h);}

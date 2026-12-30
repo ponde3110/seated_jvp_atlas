@@ -1,6 +1,6 @@
-# 座位で診る心不全の頚静脈100
+# 座位で診る心不全の頚静脈図鑑
 
-Heart Failure JVP 100: Seated
+Heart Failure JVP Atlas: Seated
 
 https://ponde3110.github.io/heart_failure_jvp100/
 
