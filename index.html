@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>座位で診る心不全の頚静脈100</title>
+<meta name="description" content="座位で見える内頚静脈の拍動を、スワイプで次々に見て目を慣らす、医療者向けの無料アプリ（100本・無音・日本語／英語）。">
+<meta property="og:title" content="座位で診る心不全の頚静脈100">
+<meta property="og:description" content="Heart Failure JVP 100: Seated. スワイプで見る内頚静脈の拍動100本">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ponde3110.github.io/heart_failure_jvp100/">
+<meta property="og:image" content="https://ponde3110.github.io/heart_failure_jvp100/icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#000000">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden}
+body{font:16px/1.7 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus{outline:none}
+button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
+[hidden]{display:none!important}
+#app{position:relative;height:100vh;height:100dvh;margin:0 auto;max-width:620px;overflow:hidden}
+#feed{height:100%;overflow-y:scroll;-webkit-overflow-scrolling:touch;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.item{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000}
+.item video,.item img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}
+.item video::-webkit-media-controls,.item video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.item .play{position:absolute;top:50%;left:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(0,0,0,.55);pointer-events:none}
+.item .play:after{content:"";position:absolute;left:33px;top:24px;border-left:28px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;padding:30px 10px 10px 14px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78) 40%);pointer-events:none}
+#bar button{pointer-events:auto;min-height:44px}
+#side{position:absolute;top:25px;right:6px;display:flex}
+#side .ic{position:relative;z-index:0;margin:0!important;background:none!important;font-size:16px}
+#side .ic:before{content:"";position:absolute;z-index:-1;top:6px;left:6px;right:6px;bottom:6px;border-radius:50%;background:rgba(0,0,0,.55)}
+#side .ic svg{width:16px;height:16px}
+#num,#cond{position:relative}
+#bar #label{min-height:34px}
+#label:before{content:"";float:right;width:88px;height:34px}
+#label{flex:1;text-align:left;text-shadow:0 1px 3px #000;min-width:0}
+#note{display:block;font-size:14px;line-height:1.5;margin-top:2px}
+#logo{position:absolute;top:8px;left:10px;width:44px;height:44px;border-radius:11px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+#logo svg{display:block;width:100%;height:100%}
+#shade{position:absolute;top:0;left:0;right:0;height:110px;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:none}
+#name{position:absolute;top:8px;left:63px;height:44px;text-align:left;line-height:1;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+#mark{display:block;height:44px;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+@media (max-width:359px){#lang button{padding:0 6px!important;font-size:12px!important}#lang{right:6px!important}}
+#lang{position:absolute;top:8px;right:10px;display:flex}
+#lang button{position:relative;z-index:0;height:44px;padding:0 14px;font-size:14px;font-weight:700;line-height:1}
+#lang button:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:6px;bottom:6px;background:rgba(0,0,0,.6);border-radius:16px 0 0 16px}
+#lang button+button:before{border-radius:0 16px 16px 0}
+#lang button[aria-pressed=true]{color:#111}
+#lang button[aria-pressed=true]:before{background:#fff}
+#lang button:focus-visible{outline-offset:-4px}
+#num{font-size:15px;margin-right:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#cond{font-size:20px;font-weight:700}
+.ic{width:44px;height:44px;margin-left:8px;border-radius:50%;background:rgba(0,0,0,.5)!important;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.ic svg{width:22px;height:22px;display:block}
+#hint{position:absolute;left:0;right:0;top:36%;transform:translateY(-50%);text-align:center;pointer-events:none;transition:opacity .4s}
+#hint span{display:inline-block;padding:10px 20px;border-radius:26px;background:rgba(0,0,0,.72);font-weight:700}
+#turn{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:20;background:#111;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+#turn svg{margin-right:18px;flex:none}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#turn{display:flex}}
+.sheet{position:absolute;top:0;left:0;right:0;bottom:0;background:#111;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 18px 32px;z-index:5}
+.top{position:sticky;top:0;background:#111;display:flex;align-items:center;justify-content:space-between;padding:12px 0;z-index:1}
+.sheet h1,.sheet h2{font-size:22px;line-height:1.4;margin:0}
+.sheet h3{font-size:16px;margin:22px 0 2px;color:#ff9a8b}
+.sheet p{margin:0}
+.qr{width:180px;height:180px;margin:10px 0 4px;border-radius:8px;background:#fff}
+.sheet a{color:#ffb4a8;word-break:break-all;display:inline-block;padding:4px 0}
+.wide{display:block;width:100%;min-height:48px;border-radius:24px;background:#c8321f;font-weight:700;margin:4px 0 16px}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:8px}
+#grid button{position:relative;padding-top:150%;overflow:hidden;border-radius:8px;background:#222}
+#grid img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+#grid span{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font-size:13px;line-height:1.35;text-align:left;font-weight:700;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.8))}
+#grid .on{box-shadow:0 0 0 3px #ff6b57}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="feed" tabindex="-1" aria-label="動画。上下にめくると切り替わります"></div>
+  <div id="turn" role="alert"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="24" y="12" width="26" height="48" rx="5"/><path d="M34 53h6"/><path d="M14 46C8 36 9 23 17 14"/><path d="M9 15l9-2 1 9"/></svg><span data-t="turn"></span></div>
+  <div id="hint"><span data-t="hint"></span></div>
+  <div id="shade"></div>
+  <button id="logo" type="button" aria-label="このアプリについて"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#c8321f"/><path d="M50 9c14 0 22 10 22 23 0 9-3 16-8 21v12c0 5 4 7 10 9 11 3 18 8 20 26H6c2-18 9-23 20-26 6-2 10-4 10-9V53c-5-5-8-12-8-21C28 19 36 9 50 9z" fill="#fff"/><path d="M42 54c-1 8 0 14 2 19 1 5 3 8 4 14" fill="none" stroke="#2456b8" stroke-width="7" stroke-linecap="round"/><path d="M27 52c-4 5-4 11 0 16M18 47c-7 8-7 18 0 26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></button>
+  <button id="name" type="button"><svg id="mark" height="44" aria-hidden="true"></svg></button>
+  <div id="lang" role="group" aria-label="言語 / Language"><button id="ja" type="button" lang="ja">日本語</button><button id="en" type="button" lang="en">English</button></div>
+  <div id="bar">
+    <button id="label" type="button" aria-label="条件の表示を切り替える"><span id="num"></span><span id="cond"></span><span id="note"></span></button>
+    <div id="side">
+    <button id="openList" class="ic" type="button" aria-label="一覧"><svg viewBox="0 0 22 22" fill="#fff"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="13" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+    <button id="openHelp" class="ic" type="button" aria-label="このアプリについて">？</button>
+    </div>
+  </div>
+
+  <div id="list" class="sheet" role="dialog" aria-label="一覧" hidden>
+    <div class="top"><h2 data-t="list"></h2><button class="ic close" type="button" aria-label="閉じる">×</button></div>
+    <button id="shuffle" class="wide" type="button"></button>
+    <div id="grid"></div>
+  </div>
+
+  <div id="help" class="sheet" role="dialog" aria-label="このアプリについて" hidden>
+    <div class="top"><h1 data-t="title"></h1><button class="ic close" type="button" aria-label="閉じる">×</button></div>
+    <div id="about"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* 動画を増やすときは、v フォルダーに 004.mp4 と 004.jpg を置き、ここに1つ足す。解説はYouTubeの説明文の要約 */
+  var VIDEOS = [
+    {id:'001', ja:['吸気負荷','息切れと食思不振。安静時に内頚静脈の陥凹、吸気で外頚静脈が怒張（クスマウル徴候）。収縮性心膜炎＋左心不全'], en:['Inspiration','Dyspnea, poor appetite. IJV descents at rest; EJV distends on inspiration (Kussmaul). Constrictive pericarditis, left HF.']},
+    {id:'002', ja:['臥位→座位・吸気','息切れが増悪したDCM。臥位では内頚静脈の拍動が不明瞭、座位で明瞭になり吸気でさらに増大。心不全の悪化'], en:['Supine to sitting, inspiration','DCM, worsening dyspnea. IJV pulsation unclear supine, clear when seated, larger on inspiration. Worsening HF.']},
+    {id:'003', ja:['安静時','ふらつきと息切れ。拍動の大きさが変動し、まれに大きく隆起（キャノンa波）。完全房室ブロックによる心不全'], en:['At rest','Dizziness and dyspnea. Pulsation varies in size, with occasional large cannon a waves. HF due to complete AV block.']},
+    {id:'004', ja:['吸気・左上肢挙上','坂道で息切れのある慢性左心不全。安静時は拍動なし、吸気で二峰性の陥凹が出現して一旦消え、左上肢の挙上で再び出現'], en:['Inspiration, left arm raise','Chronic left HF, breathless uphill. None at rest; double descents on inspiration fade, then return on left arm raise.']},
+    {id:'005', ja:['座位→半座位→臥位','DCM。内頚静脈の拍動は座位で最も明瞭、体を倒すと不明瞭に。静脈圧が高いと臥位では見えにくい。心不全の悪化'], en:['Sitting to semi-recumbent to supine','DCM. IJV pulsation is clearest seated and fades on reclining: very high pressure can hide it supine. Worsening HF.']},
+    {id:'006', ja:['嚥下','改善中の心不全。安静時は拍動が不明瞭、唾液を飲み込んだ直後に出現し、しばらくすると消失'], en:['Swallowing','HF, improving. Pulsation unclear at rest, appears just after swallowing saliva, then fades.']},
+    {id:'007', ja:['安静時・吸気','体重が少し増えたDCM。外頚静脈が明瞭に上下し、吸気保持で怒張。BNPも上昇し、心不全の悪化と診断'], en:['At rest, inspiration','DCM with slight weight gain. EJV moves up and down, then distends on held inspiration. BNP up: worsening HF.']},
+    {id:'008', ja:['安静時','2週間前からの動悸と息切れ。両側の外頚静脈が怒張し、内頚静脈は速く規則的に陥凹。2:1心房粗動による心不全'], en:['At rest','Palpitations and dyspnea for 2 weeks. Both EJVs distended; fast, regular IJV descents. HF due to 2:1 atrial flutter.']},
+    {id:'009', ja:['安静時・吸気','ファロー四徴症術後の息切れ。内頚静脈の陥凹あり、下腿浮腫なし。僧帽弁逆流による心不全'], en:['At rest, inspiration','Dyspnea after tetralogy of Fallot repair. IJV descents, no leg edema. HF due to mitral regurgitation.']},
+    {id:'010', ja:['安静時・吸気','COPDの息切れ増悪。目立つ胸鎖乳突筋の奥に内頚静脈の陥凹、吸気で上縁が上昇。COPDは安定、心不全の合併'], en:['At rest, inspiration','COPD, worsening dyspnea. IJV descents behind a prominent SCM; upper level rises on inspiration. COPD stable, HF added.']},
+    {id:'011', ja:['安静時','同じ方の2場面。前半は右の速い拍動で上室頻拍（フロッグサイン）、後半は左の遅い拍動で徐脈による心不全'], en:['At rest','Same person twice. First: fast right pulsation, SVT (frog sign). Second: slow left pulsation, HF due to bradycardia.']},
+    {id:'012', ja:['安静時・吸気','労作時の息切れ。内頚静脈の不規則な陥凹、吸気で外頚静脈の怒張とコリガン脈。ARとAFを伴う心不全'], en:['At rest, inspiration','Dyspnea on exertion. Irregular IJV descents; on inspiration, EJV distension and Corrigan pulse. HF with AR and AF.']},
+    {id:'013', ja:['安静時','動悸と息切れ。右は先行する頚静脈のa波、左は頚動脈のコリガン脈。重症ARによる心不全'], en:['At rest','Palpitations and dyspnea. Right: venous a wave, coming first. Left: carotid Corrigan pulse. HF due to severe AR.']},
+    {id:'014', ja:['吸気・歩行','ペースメーカ植込み後の息切れ。吸気でもはっきりせず、診察室を2周すると明瞭な拍動が出現。HFpEF'], en:['Inspiration, walking','Dyspnea, with a pacemaker. Unclear even on inspiration; clear pulsation after two laps of the room. HFpEF.']},
+    {id:'015', ja:['吸気・歩行','無理をすると息切れ。安静時は拍動なし、吸気で一瞬わずか。診察室を2周すると明瞭に。非代償性心不全'], en:['Inspiration, walking','Dyspnea on heavy effort. None at rest, a brief hint on inspiration, clear after two laps of the room. Decompensated HF.']},
+    {id:'016', ja:['安静時・吸気','長年安定していた心不全。無塩食をやめた後に悪化。安静時に陥凹、吸気で隆起に変わり上縁も上昇'], en:['At rest, inspiration','Long-stable HF, worse after stopping a salt-free diet. Descents at rest become outward and higher on inspiration.']},
+    {id:'017', ja:['安静時','息切れで来院。湿布の上からでも分かる強い隆起が、耳のすぐ下まで届く。非代償性心不全'], en:['At rest','Dyspnea. Strong outward pulsation, visible despite a medicated patch and reaching just below the ear. Decompensated HF.']},
+    {id:'018', ja:['安静時・吸気','大動脈弁置換術後の下腿浮腫。安静時は頚部中央に陥凹、吸気で顎の下まで上昇。非代償性心不全'], en:['At rest, inspiration','Leg edema after aortic valve replacement. Mid-neck descents rise to below the jaw on inspiration. Decompensated HF.']},
+    {id:'019', ja:['吸気負荷','安定しているHFpEF。安静時は拍動なし、吸気の早期だけ鎖骨上窩に陥凹。早く消える拍動は軽症の目安'], en:['Inspiration','Stable HFpEF. None at rest; supraclavicular descents only early in inspiration. Brief pulsation suggests mild HF.']},
+    {id:'020', ja:['吸気負荷','怠薬後の息切れ（HFrEF）。荒い息で判定困難だが、吸気で鎖骨上窩に明瞭な拍動。心不全増悪'], en:['Inspiration','HFrEF, breathless after missing medication. Unclear at rest; clear pulsation on inspiration. Worsening HF.']},
+    {id:'021', ja:['安静時・吸気','急に息が荒くなったHCM。内頚静脈は判定しにくいが、外頚静脈の拍動は明瞭。心房細動による心不全の悪化'], en:['At rest, inspiration','HCM, suddenly breathless. IJV hard to judge, but EJV pulsation is clear. HF worsened by atrial fibrillation.']},
+    {id:'022', ja:['吸気負荷','息切れ。頚部全体の隆起は動脈、吸気で怒張するのは外頚静脈（クスマウル徴候）。中等度ARを伴う心不全'], en:['Inspiration','Dyspnea. The whole-neck pulsation is arterial; EJV distends on inspiration (Kussmaul\'s sign). HF with moderate AR.']},
+    {id:'023', ja:['安静時・吸気','下腿浮腫の悪化。頚部中央の隆起は動脈、二峰性の陥凹は静脈。吸気で変わらないのは動脈。連合弁膜症の心不全'], en:['At rest, inspiration','Worsening leg edema. Outward pulse is arterial, unchanged on inspiration; double descents are venous. HF, multivalvular disease.']},
+    {id:'024', ja:['左上肢挙上','難聴で指示が伝わりにくく、息づかいの荒い方。安静時と吸気では判定できず、左上肢の挙上で明瞭な陥凹が出現。心不全'], en:['Left arm raise','Hearing loss, labored breathing. Hard to judge at rest or on inspiration; clear descents on left arm raise. HF.']},
+    {id:'025', ja:['吸気→立位','心筋梗塞後。安静時は拍動なし、吸気保持で出現し、そのまま立つと消失。立位で消える例は日常の支障が少ない'], en:['Inspiration, then standing','Prior MI. None at rest, appears on held inspiration, gone on standing. Such patients often have few daily limits.']},
+    {id:'026', ja:['吸気負荷','陳旧性心筋梗塞。本人は変わりないと話すが、吸気保持で拍動が出現。BNPも上昇しており、心不全の悪化を疑う'], en:['Inspiration','Old MI. Reports no change, but pulsation appears on held inspiration and BNP has risen. Suspected worsening HF.']},
+    {id:'027', ja:['吸気→立位','慢性心不全（HFpEF）。吸気で内頚静脈の拍動が出現し、立つと消失。日常生活に支障なく、長年安定'], en:['Inspiration, then standing','Chronic HFpEF. IJV pulsation appears on inspiration and disappears on standing. Stable for years.']},
+    {id:'028', ja:['安静時・吸気','大動脈弁置換術後の息切れ。内頚静脈の拍動は吸気で明瞭に、皮膚の張りは低下。心不全と脱水が共存'], en:['At rest, inspiration','Dyspnea with a prosthetic aortic valve. IJV clearer on inspiration, yet skin turgor is low. HF and dehydration together.']},
+    {id:'029', ja:['安静時','なんとなく元気がない慢性心不全。頚部中央の明瞭な隆起は高度TRによるランチシ徴候。心不全の増悪'], en:['At rest','Chronic HF, vaguely unwell. Clear mid-neck outward wave: Lancisi\'s sign of severe TR. Worsening HF.']},
+    {id:'030', ja:['安静時','入院中の難治性左心不全。顎の下に内頚静脈の陥凹があり静脈圧は高い一方、手の甲の皮膚の張りは低下し脱水を疑う'], en:['At rest','Inpatient, refractory left HF. IJV descents below the jaw show high pressure, yet poor hand skin turgor suggests dehydration.']},
+    {id:'031', ja:['安静時・吸気','息切れが再発したDCM。吸気でも拍動は見えないが、BNPは著増し心不全の増悪。肥満では見えないことがある'], en:['At rest, inspiration','DCM, recurrent dyspnea. No pulsation even on inspiration, yet BNP soared: worsening HF. Obesity can hide the IJV.']},
+    {id:'032', ja:['吸気負荷','息切れが増悪した慢性心不全。安静時は拍動なし、深吸気で鎖骨上窩に陥凹が安定して出現'], en:['Inspiration','Chronic HF, worsening dyspnea. None at rest; steady supraclavicular descents on deep inspiration.']},
+    {id:'033', ja:['安静時・吸気','弁置換術後の心不全。安静時の明瞭な陥凹が、吸気では筋の緊張で不明瞭に。静脈圧が正常化したわけではない'], en:['At rest, inspiration','HF after valve replacement. Clear descents at rest blur as the SCM tenses on inspiration. Pressure has not normalized.']},
+    {id:'034', ja:['安静時・吸気','息切れ。右だけでなく左にも強い拍動。陥凹が吸気で隆起に変わるため静脈性。圧迫でも消えない非代償性心不全'], en:['At rest, inspiration','Dyspnea. Strong pulsation on the left too; inward becomes outward on inspiration, so venous. Resists compression. HF.']},
+    {id:'035', ja:['吸気・前屈','前かがみが苦しい緻密化障害。安静時も吸気でも拍動なし、前屈で拍動と苦しさが同時に出現（ベンドプネア）'], en:['Inspiration, bending forward','Noncompaction, breathless on bending. None at rest or on inspiration; pulsation and symptoms appear together (bendopnea).']},
+    {id:'036', ja:['安静時・吸気','約2週間続く動悸。外頚静脈がモニター音に合わせて速く陥凹し、吸気で怒張。頻脈の持続による心不全'], en:['At rest, inspiration','Palpitations for 2 weeks. Fast EJV descents match the monitor; distends on inspiration. Tachycardia-induced HF.']},
+    {id:'037', ja:['吸気負荷','慢性左心不全の高齢者。本人は変わりないと話すが、吸気で鎖骨上窩に陥凹が出現。BNPも上昇し、増悪を疑う'], en:['Inspiration','Older adult with chronic left HF, reports no change. Descents appear on inspiration; BNP has risen. Suspected worsening.']},
+    {id:'038', ja:['左上肢挙上','慢性心不全の増悪。重症TRによる明瞭な隆起が、左上肢の挙上で上昇し、耳たぶの後ろまで届く'], en:['Left arm raise','Worsening chronic HF. Outward wave of severe TR climbs on left arm raise, reaching behind the earlobe.']},
+    {id:'039', ja:['安静時・吸気','息切れ。隆起は吸気でも変わらず動脈、内側の陥凹は吸気で上縁が上がり静脈。弁膜症を伴う高拍出性心不全'], en:['At rest, inspiration','Dyspnea. Outward pulse unchanged on inspiration: arterial. Descents rise: venous. High-output HF with valve disease.']},
+    {id:'040', ja:['安静時・吸気','息切れが悪化した慢性左心不全。安静時も吸気でも通常の拍動はなく、期外収縮に伴う隆起（キャノンa波）がときどき出現'], en:['At rest, inspiration','Chronic left HF, worsening dyspnea. No regular pulsation, even on inspiration; occasional cannon a waves from PVCs.']},
+    {id:'041', ja:['安静時・吸気','息切れと下腿浮腫。左の拍動が吸気で明瞭になり上縁も上昇。ペースメーカ植込み後で高度TRあり。心不全'], en:['At rest, inspiration','Dyspnea and leg edema. Left-sided pulsation, clearer and higher on inspiration. Pacemaker, severe TR. HF.']},
+    {id:'042', ja:['座位→立位','息切れのDCM。座位の陥凹は立つと一旦消え、隆起となって再出現。立位で改善しない例は症状が強い'], en:['Sitting to standing','DCM with dyspnea. Descents vanish on standing, then return as an outward wave. No relief on standing: more symptoms.']},
+    {id:'043', ja:['安静時','容易に息切れ。外頚静脈が明瞭に上下し、よく見ると内頚静脈はさらに高い位置で拍動。慢性心不全の増悪'], en:['At rest','Easily breathless. EJV clearly moves up and down, but the IJV pulsates even higher. Worsening chronic HF.']},
+    {id:'044', ja:['座位→立位','弁膜症の開心術後。座位で頚部中央に陥凹、立つと上縁が下がり拍動も弱まる。労作時の息切れは長年安定'], en:['Sitting to standing','After valve surgery. Mid-neck descents drop and weaken on standing. Exertional dyspnea stable for years.']},
+    {id:'045', ja:['安静時','呼吸困難感。右頚部に明瞭な拍動。触診で動脈拍動を除外し、重症心不全と診断。負荷は不要'], en:['At rest','Dyspnea. Clear right neck pulsation, not arterial on palpation: severe HF. No added stress needed.']},
+    {id:'046', ja:['左上肢挙上','息切れ。顎の下を越える隆起（ランチシ徴候）が、左上肢の挙上でさらに長く続く。高度TRを伴う非代償性心不全'], en:['Left arm raise','Dyspnea. Outward wave above the jaw angle (Lancisi\'s sign) lasts longer on left arm raise. Decompensated HF, severe TR.']},
+    {id:'047', ja:['左上肢挙上','慢性左心不全。安静時から顎の高さを越える隆起があるが、左上肢の挙上でもほぼ不変。症状は安定'], en:['Left arm raise','Chronic left HF. High outward wave at rest, almost unchanged on left arm raise. Symptoms stable.']},
+    {id:'048', ja:['前屈負荷','労作時の息切れ。安静時は拍動なし、前屈で明瞭な拍動が出現。負荷で現れる拍動は静脈性。心不全と診断'], en:['Bending forward','Dyspnea on exertion. No pulsation at rest, clear after bending forward. Pulsation that appears with stress is venous: HF.']},
+    {id:'049', ja:['安静時','息切れ。外頚静脈の上下運動と内頚静脈の拍動が両方見える。重視すべきは内頚静脈。重症心不全と診断'], en:['At rest','Dyspnea. EJV movement and IJV pulsation both visible; the IJV is the one to trust. Severe HF.']},
+    {id:'050', ja:['安静時・吸気','虚血性心疾患の慢性心不全。安静時の隆起はa波で、吸気で消失。代わりに外頚静脈が怒張（クスマウル徴候）'], en:['At rest, inspiration','Chronic ischemic HF. The outward a wave disappears on inspiration while the EJV distends (Kussmaul\'s sign).']},
+    {id:'051', ja:['安静時・吸気','ひと月前からの動悸と息切れ。頚部が細かく振動（ハミングバード徴候）、吸気で外頚静脈が怒張。2:1心房頻拍と心不全'], en:['At rest, inspiration','Palpitations, dyspnea for a month. Fine neck flutter (hummingbird sign); EJV distends on inspiration. HF, 2:1 atrial tachycardia.']},
+    {id:'052', ja:['安静時・吸気','軽い動作で息切れ。内頚静脈の不規則な陥凹で、吸気で上縁が上昇。胸鎖乳突筋と間違えないこと。AFを伴うHFpEF'], en:['At rest, inspiration','Dyspnea on light effort. Irregular IJV descents rise on inspiration; do not mistake the SCM for a vein. HFpEF with AF.']},
+    {id:'053', ja:['吸気・左上肢挙上','認知症があり息切れがはっきりしない方。安静時と吸気では判定できず、左上肢の挙上で陥凹が出現。HFpEF'], en:['Inspiration, left arm raise','Dementia, unclear symptoms. Inconclusive at rest and on inspiration; descents appear on left arm raise. HFpEF.']},
+    {id:'054', ja:['左上肢挙上','通院中の慢性心不全。安静時は拍動なし、左上肢の挙上で不規則な陥凹が出現。不規則なのはAFのため'], en:['Left arm raise','Chronic HF in follow-up. None at rest; irregular descents appear on left arm raise. Irregular because of AF.']},
+    {id:'055', ja:['吸気・前屈','HCMの慢性心不全。安静時の陥凹が吸気で隆起に変わり、前かがみでさらに明瞭に'], en:['Inspiration, bending forward','Chronic HF due to HCM. Descents at rest turn outward on inspiration and become clearer on bending forward.']},
+    {id:'056', ja:['吸気・左上肢挙上','慢性心不全の増悪。安静時から隆起（ランチシ徴候）があり、左上肢の挙上で外頚静脈の拍動も出現'], en:['Inspiration, left arm raise','Worsening chronic HF. Outward wave at rest (Lancisi\'s sign); EJV pulsation also appears on left arm raise.']},
+    {id:'057', ja:['吸気負荷','数日前からの動悸。吸気で非常に速い拍動が出現し、ハチドリの羽ばたきのよう。2:1心房頻拍による心不全の増悪'], en:['Inspiration','Palpitations for days. Very rapid pulsation on inspiration, like a hummingbird\'s wings. HF worsened by 2:1 atrial tachycardia.']},
+    {id:'058', ja:['左上肢挙上','症状が悪化した慢性左心不全。左上肢を挙げると、外頚静脈の拍動の上縁が約5cm上昇'], en:['Left arm raise','Chronic left HF, worsening symptoms. EJV pulsation rises about 5 cm on left arm raise.']},
+    {id:'059', ja:['吸気・左上肢挙上・前屈','数日前に息切れがあり、現在は改善した慢性心不全。吸気、左上肢挙上、前屈のすべてで拍動なし。代償された状態'], en:['Inspiration, left arm raise, bending','Chronic HF, recent dyspnea now better. No pulsation on inspiration, left arm raise or bending. Compensated.']},
+    {id:'060', ja:['左上肢挙上','前日に喘息とされた咳。内頚静脈の陥凹が、左上肢の挙上で隆起に変化。ギャロップも聴取し、急性心不全'], en:['Left arm raise','Cough labeled asthma the day before. IJV descents turn outward on left arm raise; gallop heard. Acute HF.']},
+    {id:'061', ja:['吸気負荷','息切れ。内頚静脈の拍動は吸気で上昇。顔を強く横に向けると外頚静脈は筋に押されるため、首の回転はほどほどに'], en:['Inspiration','HF with dyspnea. IJV rises on inspiration. Turning the head too far compresses the EJV, so rotate only modestly.']},
+    {id:'062', ja:['左上肢挙上','息切れ。右頚部の大きな隆起が、左上肢を挙げ始めた直後から上昇。弁膜症による慢性心不全の増悪'], en:['Left arm raise','Dyspnea. Large outward wave rises as soon as the left arm is lifted. Worsening chronic HF, valve disease.']},
+    {id:'063', ja:['安静時・吸気','COPDの息切れ。呼吸と無関係な陥凹は静脈の拍動で、吸気で上縁が上昇し外頚静脈も明瞭に。肺性心'], en:['At rest, inspiration','COPD with dyspnea. Descents unrelated to breathing are venous; they rise on inspiration as the EJV fills. Cor pulmonale.']},
+    {id:'064', ja:['圧迫','労作時の息切れ。頚部の下半分の隆起が、強く圧迫すると消えるため静脈性（ランチシ徴候）。慢性左心不全の増悪'], en:['Compression','Dyspnea on exertion. Outward wave disappears with firm pressure, so venous (Lancisi\'s sign). Worsening chronic left HF.']},
+    {id:'065', ja:['臥位→座位・吸気','入院した心不全。臥位で外頚静脈が怒張、座位で内頚静脈の隆起（ランチシ徴候）、吸気で外頚静脈も隆起'], en:['Supine to sitting, inspiration','Admitted with HF. EJV distended supine; seated, outward IJV wave (Lancisi\'s sign), and EJV fills on inspiration.']},
+    {id:'066', ja:['臥位→座位・吸気','胸部X線で明らかな心不全。臥位では吸気でも拍動が見えず、座位で明瞭に出現。臥位で見えなくても否定できない'], en:['Supine to sitting, inspiration','HF on chest X-ray. Nothing visible supine, even on inspiration; clear when seated. A negative supine exam does not exclude HF.']},
+    {id:'067', ja:['安静時','肺炎で入院中。影の動きで内頚静脈の陥凹が分かり、重症心不全の合併と診断。光の当たり方で見えにくくなる'], en:['At rest','Admitted with pneumonia. Moving shadows reveal IJV descents: severe HF as well. Lighting can hide them.']},
+    {id:'068', ja:['安静時','下腿浮腫とBNP上昇。顎の下の陥凹に加え、耳たぶも拍動（耳ウインクサイン）。HFpEF'], en:['At rest','Leg edema, raised BNP. Descents below the jaw, and the earlobe pulsates too (winking earlobe sign). HFpEF.']},
+    {id:'069', ja:['吸気負荷','中等度ARの慢性心不全。安静時の拍動は頚動脈（コリガン脈）、吸気で鎖骨上窩に静脈の陥凹が出現'], en:['Inspiration','Chronic HF, moderate AR. Pulsation at rest is carotid (Corrigan pulse); venous descents appear on inspiration.']},
+    {id:'070', ja:['安静時・吸気','息切れ。内頚静脈の拍動が右より左で明瞭で、吸気後も左優位。Ⅲ音もあり、非代償性心不全'], en:['At rest, inspiration','Dyspnea. IJV pulsation is clearer on the left than the right, even after inspiration. S3 present. Decompensated HF.']},
+    {id:'071', ja:['圧迫','慢性心不全の増悪。内頚静脈の隆起は、強く圧迫しても消えない。圧迫で消えない拍動は重症の目安'], en:['Compression','Worsening chronic HF. Outward IJV wave persists despite firm pressure, which suggests more severe HF.']},
+    {id:'072', ja:['左上肢挙上','HFpEFの増悪疑い。安静時から内頚静脈の陥凹あり。左上肢を垂直に挙げると陥凹が目立ち、息切れも出現。負荷は慎重に'], en:['Left arm raise','Suspected worsening HFpEF. IJV descents at rest; raising the left arm fully brings on breathlessness. Use this stress with care.']},
+    {id:'073', ja:['安静時・吸気','収縮性心膜炎。拡張期の急な陥凹（フリードライヒ徴候）と吸気での怒張（クスマウル徴候）。心不全はおおむね代償'], en:['At rest, inspiration','Constrictive pericarditis. Steep y descent (Friedreich) and distension on inspiration (Kussmaul). HF largely compensated.']},
+    {id:'074', ja:['吸気負荷','息切れが悪化した慢性左心不全。安静時は拍動なし、吸気保持で陥凹が出現。通常と異なりy谷が優位'], en:['Inspiration','Chronic left HF, worsening dyspnea. None at rest; descents on held inspiration, with an unusually dominant y descent.']},
+    {id:'075', ja:['安静時・吸気','慢性心不全の増悪。外頚静脈は自然な吸気でつぶれ、深吸気の保持では怒張。内頚静脈と前頚静脈の拍動も見える'], en:['At rest, inspiration','Worsening chronic HF. EJV collapses on normal inspiration but distends on held deep inspiration. IJV and AJV also pulsate.']},
+    {id:'076', ja:['座位→臥位','息切れ。座位では吸気でも拍動なし、臥位で外頚静脈が怒張。Ⅲ音もあり非代償性左心不全。座位の陰性だけで否定しない'], en:['Sitting to supine','Dyspnea. None seated, even on inspiration; EJV distended supine, S3 heard. HF: a negative seated exam does not exclude it.']},
+    {id:'077', ja:['前屈負荷','入院中の心不全。前かがみがつらいと訴え、前屈で内頚静脈の拍動が隆起に増強。不規則なのは期外収縮のため'], en:['Bending forward','Inpatient with HF, unwell when bending. IJV pulsation becomes outward and stronger. Irregular because of premature beats.']},
+    {id:'078', ja:['吸気負荷','体重が増えた慢性左心不全。自然な吸気だけでも鎖骨上窩に拍動が出現し、深吸気保持で外頚静脈が怒張。軽度の増悪'], en:['Inspiration','Chronic left HF, weight gain. Pulsation appears even on natural inspiration; EJV distends on held breath. Mild worsening.']},
+    {id:'079', ja:['吸気負荷','薬を自己中断して増悪した慢性心不全。安静時は拍動なし、吸気保持で外頚静脈と前頚静脈が怒張'], en:['Inspiration','Chronic HF, worse after stopping medication. None at rest; EJV and anterior jugular vein distend on held inspiration.']},
+    {id:'080', ja:['吸気負荷','労作時の息切れ。安静時は拍動なし、深吸気で外頚静脈が怒張。典型的なクスマウル徴候。心不全と診断'], en:['Inspiration','Dyspnea on exertion. None at rest; EJV distends on deep inspiration. Classic Kussmaul\'s sign: HF.']},
+    {id:'081', ja:['安静時','症状のない頻脈。内頚静脈の拍動がわずかに見える。心房細動があり、診断はバセドウ病'], en:['At rest','Asymptomatic tachycardia. Faint IJV pulsation. Atrial fibrillation; final diagnosis, Graves\' disease.']},
+    {id:'082', ja:['安静時','怒張に見えるのは、内頚静脈に入った透析用カテーテル。拍動も呼吸による変化もない。もともとの心不全は安定'], en:['At rest','What looks like a distended vein is a tunneled dialysis catheter: no pulsation, no change with breathing. Known HF is stable.']},
+    {id:'083', ja:['安静時','健診で心雑音。両側の頚部が鋭く一瞬で隆起する動脈の拍動（コリガン脈）。大動脈弁逆流'], en:['At rest','Murmur at a check-up. Sharp, instant pulsation on both sides is arterial (Corrigan pulse). Aortic regurgitation.']},
+    {id:'084', ja:['座位→臥位','心エコー図の異常で紹介。座位では目立たず、臥位で頚動脈の拍動（コリガン脈）が明瞭。重症の大動脈弁逆流'], en:['Sitting to supine','Referred for an abnormal echo. Little seen seated; clear carotid pulsation (Corrigan pulse) supine. Severe AR.']},
+    {id:'085', ja:['吸気負荷','心電図異常と労作時の息切れ。安静時はほぼ拍動なし、深吸気の保持でa波が連続して出現。両心室肥大型心筋症の心不全'], en:['Inspiration','Abnormal ECG, dyspnea on exertion. Little at rest; a waves appear in a row on held inspiration. HF, biventricular HCM.']},
+    {id:'086', ja:['安静時・吸気','COPDの労作時息切れ。胸鎖乳突筋が発達し、吸気で頚部全体が陥凹（陥没呼吸）。頚静脈の拍動は見えない'], en:['At rest, inspiration','COPD, dyspnea on exertion. Bulky SCM; whole neck retracts on inspiration. No jugular venous pulsation.']},
+    {id:'087', ja:['吸気負荷','筋強直性ジストロフィー。胸鎖乳突筋の萎縮により、吸気後に外頚静脈が見える（偽クスマウル徴候）。心不全なし'], en:['Inspiration','Myotonic dystrophy. SCM atrophy makes the EJV visible after inspiration (pseudo-Kussmaul\'s sign). No HF.']},
+    {id:'088', ja:['臥位→座位','拡張期雑音、症状なし。頚部の隆起は座位より臥位で明瞭。肘の内側にも強い拍動があり動脈性。中等度の大動脈弁逆流'], en:['Supine to sitting','Diastolic murmur, no symptoms. Neck pulsation clearer supine than seated; strong elbow pulse too, so arterial. Moderate AR.']},
+    {id:'089', ja:['吸気・左上肢挙上','DCMで心房細動が再発。安静時、吸気、左上肢挙上のいずれでも拍動なし。息切れもⅢ音もなく、増悪ではないと判断'], en:['Inspiration, left arm raise','DCM, recurrent AF. No pulsation at rest, on inspiration or on arm raise. No dyspnea or S3: HF is not worsening.']},
+    {id:'090', ja:['安静時','心雑音。当初は大動脈弁狭窄とされたが、頚動脈の拍動が明瞭で合わない。診断は左室流出路狭窄'], en:['At rest','Murmur, first read as AS, but the clear carotid pulsation does not fit. Final diagnosis: LVOT obstruction.']},
+    {id:'091', ja:['左上肢挙上・吸気・前屈','脈が少し速い慢性心不全。左上肢挙上、吸気、前屈を重ねても拍動は出現せず、増悪ではないと判断'], en:['Left arm raise, inspiration, bending','Chronic HF, slightly fast pulse. No pulsation on arm raise, inspiration or bending: HF is not worsening.']},
+    {id:'092', ja:['吸気・左上肢挙上','息切れ。外頚静脈は怒張しているが、内頚静脈の拍動は負荷でも出現しない。外頚静脈だけで判断しない。心不全ではない'], en:['Inspiration, left arm raise','Dyspnea. EJV distended, but no IJV pulsation even with stress. Do not rely on the EJV alone. Not HF.']},
+    {id:'093', ja:['左上肢挙上','2週間続く息切れ。右、正中、左が拍動し、左上肢の挙上でも不変のため動脈。大動脈弁逆流のコリガン脈'], en:['Left arm raise','Dyspnea for 2 weeks. Pulsation right, center and left, unchanged on arm raise: arterial. Corrigan pulse of AR.']},
+    {id:'094', ja:['前屈負荷','労作時の動悸。前屈で隆起が明瞭になったが、触れると動脈の拍動。心不全ではない。触診で確認する'], en:['Bending forward','Palpitations on exertion. Pulsation shows on bending, but palpation proves it arterial. Not HF. Always palpate.']},
+    {id:'095', ja:['安静時','慢性心不全の下腿浮腫。外頚静脈だけが怒張し、内頚静脈は吸気でも見えない。浮腫は鎮痛薬によるもので、増悪ではない'], en:['At rest','Chronic HF with leg edema. Only the EJV is distended; no IJV, even on inspiration. Edema from NSAIDs, not worsening HF.']},
+    {id:'096', ja:['安静時・吸気','心電図異常。不規則な小さい隆起（キャノンa波）で、吸気でも悪化しない。心室期外収縮の頻発'], en:['At rest, inspiration','Abnormal ECG. Small, irregular outward waves (cannon a waves), no worse on inspiration. Frequent PVCs.']},
+    {id:'097', ja:['安静時','心雑音。右頚部の隆起は触診で動脈。左側でも見えるのは動脈に多い特徴。心不全ではない'], en:['At rest','Murmur. The outward pulsation is arterial on palpation; being visible on the left too is typical of arteries. Not HF.']},
+    {id:'098', ja:['安静時・吸気','心電図異常で紹介。普段は見えない頚静脈が、突然隆起（キャノンa波）。3度房室ブロック'], en:['At rest, inspiration','Referred for an abnormal ECG. Usually nothing visible, then a sudden outward wave (cannon a wave). Third-degree AV block.']},
+    {id:'099', ja:['吸気負荷','動悸と息切れ。ライトの影で、頚部の細かい振動（ハミングバード徴候）がよく見える。2:1心房頻拍と非代償性心不全'], en:['Inspiration','Palpitations, dyspnea. Penlight shadows reveal fine neck flutter (hummingbird sign). 2:1 atrial tachycardia, decompensated HF.']},
+    {id:'100', ja:['吸気・両上肢挙上','慢性左心不全の増悪疑い。二峰性の陥凹が吸気で隆起に変化。両手を挙げると襟で頚部が隠れるため、挙上は左手だけに'], en:['Inspiration, both arms raised','Suspected worsening left HF. Double descents turn outward on inspiration. Raising both arms lets the collar hide the neck.']}
+  ];
+  var TEXT = {
+    ja:{title:'座位で診る心不全の頚静脈100',n1:'座位で診る心不全の',n2:'頚静脈',hint:'スワイプで次へ',turn:'スマホを縦にしてください',list:'一覧',show:'解説を表示',mix:'順番を混ぜる',unmix:'元の順番に戻す',sep:'／',
+      about:[['見かた','内頚静脈の拍動を、ひたすら見て目を慣らすアプリです。全例を座位で診ています（一部は臥位や立位との比較）。音は出ません。同じ方の動画を含むことがあります。\n比較のため、心不全ではない例や、心不全の増悪ではない例も含みます。'],
+        ['操作','上下にめくる：前後の動画へ\n動画をタップ：一時停止と再生\n左下の解説をタップ：隠す、または表示する'],
+        ['略語','AF：心房細動\nAR：大動脈弁逆流\nTR：三尖弁逆流\nDCM：拡張型心筋症\nHCM：肥大型心筋症\nHFpEF：左室駆出率の保たれた心不全\nHFrEF：左室駆出率の低下した心不全\nCOPD：慢性閉塞性肺疾患\nBNP：心不全で上昇する血液検査の値'],
+        ['ご注意','医療者の学習用で、診断のためのものではありません。息切れやむくみなど気になる症状がある方は、医療機関を受診してください。'],
+        ['動画について','動画はすべて、ご本人からオンライン公開の同意を得て掲載しています。無断転載・二次利用はご遠慮ください。'],
+        ['作成者','2027年　川﨑達也\n松下記念病院（大阪）\n身体所見普及委員会代表\nフィジカル広場LIVE主催','https://physical-square-live.peatix.com/'],
+        ['友達に紹介','カメラで読み取ると、このアプリが開きます。','https://ponde3110.github.io/heart_failure_jvp100/','qr.png'],
+        ['免責事項','頚静脈所見の解釈は必ずしも一義的ではないため、本アプリに掲載された情報に基づいて生じたいかなる損害についても、一切の責任を負いかねます。']]},
+    en:{title:'Heart Failure JVP 100: Seated',n1:'HF, Seated',n2:'JVP',hint:'Swipe up for next',turn:'Please turn your phone upright',list:'All videos',show:'Show notes',mix:'Shuffle',unmix:'Restore order',sep:'/',
+      about:[['What this is','Train your eye by watching one internal jugular venous pulsation after another. All patients are examined seated, some also lying or standing for comparison. There is no sound. Some patients may appear more than once.\nFor comparison, some patients do not have heart failure or are not in worsening heart failure.'],
+        ['Controls','Swipe up or down: next or previous video\nTap the video: pause or play\nTap the notes at the bottom left: hide or show them'],
+        ['Abbreviations','HF: heart failure (HFpEF/HFrEF: preserved/reduced ejection fraction)\nIJV, EJV, AJV: internal, external, anterior jugular vein\nSCM: sternocleidomastoid muscle\nAF: atrial fibrillation; SVT: supraventricular tachycardia; PVC: premature ventricular contraction\nAR, AS, TR: aortic regurgitation, aortic stenosis, tricuspid regurgitation\nDCM, HCM: dilated, hypertrophic cardiomyopathy\nLVOT: left ventricular outflow tract\nMI: myocardial infarction\nCOPD: chronic obstructive pulmonary disease\nBNP: B-type natriuretic peptide'],
+        ['Please note','For the education of healthcare professionals, not for diagnosis. If you have symptoms such as breathlessness or swelling, please see a doctor.'],
+        ['About the videos','All patients consented to online publication. Please do not repost or reuse the videos without permission.'],
+        ['Created by','Tatsuya Kawasaki, 2027\nMatsushita Memorial Hospital, Japan\nChair, Physical Exam Promotion Committee\nHost of Physical Square LIVE','https://physical-square-live.peatix.com/'],
+        ['Share with friends','Scan with a camera to open this app.','https://ponde3110.github.io/heart_failure_jvp100/','qr.png'],
+        ['Disclaimer','Interpretation of jugular venous findings is not always definitive. We assume no liability for any damages arising from information provided in this application.']]}
+  };
+
+  function $(i){return document.getElementById(i);}
+  function load(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function save(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+
+  var feed=$('feed'), order=VIDEOS.slice(), cur=-1, mixed=false, showCond=load('jvp-cond')!=='0', lang=load('jvp-lang')==='en'?'en':'ja', items=[], paused=false;
+
+  function build(){
+    items.forEach(function(it,k){detach(k);}); feed.innerHTML=''; items=[]; cur=-1;
+    /* 両端に、最後と最初の動画の写しを置く。写しに着いたら本物へ移すので、輪のようにつながる */
+    function edge(v){
+      var d=document.createElement('div'), im=document.createElement('img'); d.className='item'; d.setAttribute('aria-hidden','true');
+      im.alt=''; im.src='v/'+v.id+'.jpg'; d.appendChild(im); feed.appendChild(d);
+    }
+    edge(order[order.length-1]);
+    order.forEach(function(v){
+      var d=document.createElement('div'); d.className='item';
+      var im=document.createElement('img'); im.alt=''; im.setAttribute('loading','lazy'); im.src='v/'+v.id+'.jpg';
+      var p=document.createElement('div'); p.className='play'; p.hidden=true;
+      d.appendChild(im); d.appendChild(p);
+      d.addEventListener('click',toggle);
+      feed.appendChild(d); items.push({el:d,img:im,play:p,video:null,v:v});
+    });
+    edge(order[0]);
+  }
+  /* 先の動画を丸ごと取り込み、最初のコマまで準備しておく。離れた動画は手放す（100本でも軽くするため） */
+  var BACK=1, AHEAD=2, STOCK=4, files={}, loading=false, moved=0;
+  function wrap(i){var n=items.length; return ((i%n)+n)%n;}
+  function near(k,back,ahead){var f=wrap(k-cur); return f<=ahead||items.length-f<=back;}
+  function kept(id){for(var k=0;k<items.length;k++) if(items[k].v.id===id) return near(k,2,STOCK); return false;}
+  function stock(){
+    var id,k;
+    for(id in files) if(files[id]&&files[id]!=='x'&&!kept(id)){URL.revokeObjectURL(files[id]);delete files[id];}
+    if(loading||!window.fetch||!window.URL) return;
+    var want=[cur+1,cur-1,cur+2,cur+3,cur+4];
+    for(k=0;k<want.length;k++){var w=items[wrap(want[k])]; id=w.v.id; if(!files[id]&&!w.video) break; id=null;}
+    if(!id) return;
+    loading=true;
+    var done=function(u){loading=false; files[id]=u; ready(); stock();};
+    fetch('v/'+id+'.mp4').then(function(q){if(!q.ok) throw 0; return q.blob();}).then(function(d){done(URL.createObjectURL(d));})['catch'](function(){done('x');});
+  }
+  function ready(){for(var j=cur-BACK;j<=cur+AHEAD;j++){var k=wrap(j); if(k!==cur&&files[items[k].v.id]) attach(k);}}
+  function attach(i){
+    var it=items[i]; if(!it||it.video) return;
+    var x=document.createElement('video'), u=files[it.v.id], direct='v/'+it.v.id+'.mp4';
+    x.defaultMuted=true; x.muted=true; x.loop=true; x.setAttribute('muted',''); x.setAttribute('playsinline',''); x.setAttribute('webkit-playsinline','');
+    x.disableRemotePlayback=true; x.preload='auto';
+    x.onerror=function(){ if(it.video===x&&x.src.indexOf('blob:')===0){files[it.v.id]='x'; x.src=direct; if(items[cur]===it) start();} };
+    x.src=u&&u!=='x'?u:direct;
+    x.setAttribute('aria-label',it.v.id+' '+it.v[lang][0]);
+    it.el.insertBefore(x,it.play); it.video=x;
+    if(i!==cur) prime(it);
+  }
+  /* 画面の外で一度だけ動かして止め、最初のコマを用意する */
+  function prime(it){
+    var x=it.video, r=x.play();
+    if(r&&r.then) r.then(function(){ if(it.video===x&&items[cur]!==it){x.pause(); x.currentTime=0;} })['catch'](function(){});
+  }
+  function detach(i){
+    var it=items[i], x=it.video; if(!x) return;
+    x.onerror=null; x.pause(); x.removeAttribute('src'); x.load();
+    it.el.removeChild(x); it.video=null; it.play.hidden=true;
+  }
+  /* 再生マークは、少し待って再試行しても本当に止められている時だけ出す */
+  function start(again){
+    var it=items[cur], x=it&&it.video; if(!x) return;
+    it.play.hidden=true;
+    var r=x.play();
+    if(r&&r['catch']) r['catch'](function(e){
+      if(items[cur]!==it||it.video!==x||paused) return;
+      if((again||0)<3) setTimeout(function(){if(items[cur]===it&&it.video===x&&x.paused&&!paused) start((again||0)+1);},250);
+      else if(e.name==='NotAllowedError'){it.play.hidden=false;paused=true;noHint();}
+    });
+  }
+  function toggle(){
+    var it=items[cur]; if(!it||!it.video||(this&&this.className==='item'&&(this!==it.el||Date.now()-moved<350))) return;
+    if(it.video.paused){paused=false;start();}
+    else{paused=true;it.video.pause();it.play.hidden=false;noHint();}
+  }
+  function label(){
+    var t=order[cur][lang];
+    $('num').textContent=(cur+1)+TEXT[lang].sep+order.length;
+    $('cond').textContent=showCond?t[0]:TEXT[lang].show;
+    $('cond').style.opacity=showCond?1:.75;
+    $('note').textContent=showCond?t[1]:'';
+  }
+  /* 左上の題字: 1行目は2行目より少し短くして左揃え、全体はアイコン（高さ44px）の上下中央 */
+  function ink(t,w){
+    var c=document.createElement('canvas').getContext('2d'); c.font=w+' 100px '+getComputedStyle(document.body).fontFamily;
+    var m=c.measureText(t), ok=typeof m.actualBoundingBoxAscent==='number';
+    return {l:ok?-m.actualBoundingBoxLeft/100:0, r:(ok?m.actualBoundingBoxRight:m.width)/100, a:ok?m.actualBoundingBoxAscent/100:.75, d:ok?m.actualBoundingBoxDescent/100:0};
+  }
+  function drawMark(t1,t2){
+    var H=44, body=35.4, n=.93, gap=5, p=ink(t1,700), q=ink(t2,900), z=ink('100',900), D=.88, px=.3, py=.2, sp=.24;
+    var bw=(z.r-z.l)*D+px*2, bh=(z.a+z.d)*D+py*2, w2=(q.r-q.l)+sp+bw, k=n*(p.a+p.d)/(p.r-p.l);
+    var h2=Math.max(bh,q.a+q.d), s=(body-gap)/(h2+w2*k), W=s*w2, f=n*W/(p.r-p.l), top=(H-body)/2, mid=H-top-s*h2/2;
+    var by=mid+s*(q.a-q.d)/2, bx=W-s*bw, zy=mid+s*D*(z.a-z.d)/2;
+    function T(x,y,size,wt,t){return '<text x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" font-size="'+size.toFixed(2)+'" font-weight="'+wt+'" fill="#fff">'+t+'</text>';}
+    var m=$('mark'); m.setAttribute('width',W.toFixed(1)); m.setAttribute('viewBox','0 0 '+W.toFixed(1)+' '+H);
+    m.innerHTML=T(-p.l*f,top+p.a*f,f,700,t1)+T(-q.l*s,by,s,900,t2)+
+      '<rect x="'+bx.toFixed(2)+'" y="'+(mid-s*bh/2).toFixed(2)+'" width="'+(s*bw).toFixed(2)+'" height="'+(s*bh).toFixed(2)+'" rx="5" fill="#c8321f"/>'+
+      T(bx+s*bw/2,zy,s*D,900,'100').replace('<text','<text text-anchor="middle"');
+  }
+  function setLang(l){
+    lang=l; save('jvp-lang',l); document.documentElement.lang=l; document.title=TEXT[l].title;
+    $('ja').setAttribute('aria-pressed',l==='ja'); $('en').setAttribute('aria-pressed',l==='en');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t]'),function(n){n.textContent=TEXT[l][n.getAttribute('data-t')];});
+    drawMark(TEXT[l].n1,TEXT[l].n2); $('name').setAttribute('aria-label',TEXT[l].title);
+    var a=$('about'); a.innerHTML='';
+    TEXT[l].about.forEach(function(x){
+      if(x[0]){var h=document.createElement('h3'); h.textContent=x[0]; a.appendChild(h);}
+      var p=document.createElement('p'); p.style.whiteSpace='pre-line'; p.textContent=x[1]; a.appendChild(p);
+      if(x[3]){var g=document.createElement('img'); g.className='qr'; g.src=x[3]; g.alt=TEXT[l].title+' QR'; a.appendChild(g); a.appendChild(document.createElement('br'));}
+      if(x[2]){var k=document.createElement('a'); k.href=x[2]; k.target='_blank'; k.rel='noopener'; k.textContent=x[2]; a.appendChild(k);}
+    });
+    if(cur>=0) label();
+  }
+  function noHint(){$('hint').style.opacity=0;}
+  function select(i){
+    if(i===cur||!items[i]) return;
+    if(cur>=0) noHint(); else setTimeout(noHint,4000);
+    cur=i; paused=false;
+    items.forEach(function(it,k){
+      if(!near(k,BACK,AHEAD)) detach(k);
+      else if(k!==i&&it.video){it.video.pause(); it.play.hidden=true; setTimeout(function(){if(it.video&&items[cur]!==it&&it.video.currentTime>0) it.video.currentTime=0;},600);}
+      if(near(k,3,5)) it.img.loading='eager';
+    });
+    attach(i); ready();
+    if(items[i].video.currentTime>.3) items[i].video.currentTime=0;
+    label(); start(); stock();
+    if(!mixed) save('jvp-last',order[i].id);
+  }
+  function go(i,smooth){
+    var y=((smooth?i:wrap(i))+1)*feed.clientHeight;
+    if(smooth&&'scrollBehavior' in document.documentElement.style) feed.scrollTo({top:y,behavior:'smooth'});
+    else {feed.scrollTop=y; select(wrap(i));}
+  }
+  var settle=0;
+  function home(){ /* 写しの上で止まったら、見た目を変えずに本物の位置へ */
+    var h=feed.clientHeight, y=feed.scrollTop/h, k=Math.round(y);
+    if((k===0||k===items.length+1)&&Math.abs(y-k)<.02) feed.scrollTop=(cur+1)*h;
+  }
+  feed.addEventListener('scroll',function(){
+    moved=Date.now(); select(wrap(Math.round(feed.scrollTop/feed.clientHeight)-1));
+    clearTimeout(settle); settle=setTimeout(home,90);
+  });
+  window.addEventListener('resize',function(){feed.scrollTop=(cur+1)*feed.clientHeight;});
+
+  function open(id){
+    if(items[cur]&&items[cur].video) items[cur].video.pause();
+    if(id==='list') grid();
+    $(id).hidden=false; $(id).scrollTop=0; $(id).querySelector('.close').focus();
+  }
+  function close(){
+    $('list').hidden=true; $('help').hidden=true;
+    if(!paused) start();
+  }
+  function grid(){
+    $('shuffle').textContent=TEXT[lang][mixed?'unmix':'mix'];
+    var g=$('grid'); g.innerHTML='';
+    order.forEach(function(v,i){
+      var b=document.createElement('button'); b.type='button'; if(i===cur) b.className='on';
+      var im=document.createElement('img'); im.alt=''; im.setAttribute('loading','lazy'); im.src='v/'+v.id+'.jpg';
+      var s=document.createElement('span'); s.textContent=(i+1)+(showCond?' '+v[lang][0]:'');
+      b.appendChild(im); b.appendChild(s);
+      b.addEventListener('click',function(){close(); go(i);});
+      g.appendChild(b);
+    });
+  }
+  $('shuffle').addEventListener('click',function(){
+    mixed=!mixed; order=VIDEOS.slice();
+    if(mixed) for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=order[i];order[i]=order[j];order[j]=t;}
+    items.forEach(function(_,k){detach(k);});
+    build(); close(); go(0);
+  });
+  $('label').addEventListener('click',function(){showCond=!showCond; save('jvp-cond',showCond?'1':'0'); label();});
+  $('ja').addEventListener('click',function(){setLang('ja');});
+  $('en').addEventListener('click',function(){setLang('en');});
+  $('openList').addEventListener('click',function(){open('list');});
+  $('logo').addEventListener('click',function(){open('help');});
+  $('name').addEventListener('click',function(){open('help');});
+  $('openHelp').addEventListener('click',function(){open('help');});
+  Array.prototype.forEach.call(document.querySelectorAll('.close'),function(b){b.addEventListener('click',close);});
+
+  document.addEventListener('keydown',function(e){
+    var sheet=!$('list').hidden||!$('help').hidden;
+    if(e.key==='Escape'&&sheet) return close();
+    if(sheet) return;
+    if(e.key==='ArrowDown'){e.preventDefault();go(cur+1,true);}
+    else if(e.key==='ArrowUp'){e.preventDefault();go(cur-1,true);}
+    else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle();}
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden&&!paused&&$('list').hidden&&$('help').hidden) start();
+  });
+
+  setLang(lang); build();
+  var last=load('jvp-last'), first=0;
+  order.forEach(function(v,i){if(v.id===last) first=i;});
+  go(first);
+})();
+</script>
+</body>
+</html>
