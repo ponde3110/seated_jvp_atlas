@@ -368,21 +368,26 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
     label(); start(); stock();
     if(!mixed) save('jvp-last',order[i].id);
   }
+  /* 画面の高さには小数の端数があり、100本分たまるとずれるため、実際の高さで計算する */
+  function tall(){return feed.children[0].getBoundingClientRect().height||feed.clientHeight;}
   function go(i,smooth){
-    var y=((smooth?i:wrap(i))+1)*feed.clientHeight;
+    var y=((smooth?i:wrap(i))+1)*tall();
     if(smooth&&'scrollBehavior' in document.documentElement.style) feed.scrollTo({top:y,behavior:'smooth'});
     else {feed.scrollTop=y; select(wrap(i));}
   }
   var settle=0;
   function home(){ /* 写しの上で止まったら、見た目を変えずに本物の位置へ */
-    var h=feed.clientHeight, y=feed.scrollTop/h, k=Math.round(y);
-    if((k===0||k===items.length+1)&&Math.abs(y-k)<.02) feed.scrollTop=(cur+1)*h;
+    var h=tall(), y=feed.scrollTop/h, k=Math.round(y);
+    if(k!==0&&k!==items.length+1) return;
+    if(Math.abs(y-k)<.06) feed.scrollTop=(cur+1)*h;
+    else {clearTimeout(settle); settle=setTimeout(home,120);}
   }
   feed.addEventListener('scroll',function(){
-    moved=Date.now(); select(wrap(Math.round(feed.scrollTop/feed.clientHeight)-1));
+    moved=Date.now(); select(wrap(Math.round(feed.scrollTop/tall())-1));
     clearTimeout(settle); settle=setTimeout(home,90);
   });
-  window.addEventListener('resize',function(){feed.scrollTop=(cur+1)*feed.clientHeight;});
+  feed.addEventListener('touchstart',home,{passive:true});
+  window.addEventListener('resize',function(){feed.scrollTop=(cur+1)*tall();});
 
   function open(id){
     if(items[cur]&&items[cur].video) items[cur].video.pause();
