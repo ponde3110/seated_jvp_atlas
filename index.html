@@ -283,7 +283,7 @@ html[lang=en] .sheet .kome:before{content:"*"}
       $('bar').parentNode.appendChild(probe);
     }
     var q=function(n){return probe.querySelector('.p-'+n);}, t=v[lang], w=feed.clientWidth, h=tall();
-    q('num').textContent='No. '+(order.indexOf(v)+1); q('cond').textContent=showCond?t[0]:TEXT[lang].show; write(q('note'),showCond?t[1]:'');
+    q('num').textContent=number(order.indexOf(v)+1); q('cond').textContent=showCond?t[0]:TEXT[lang].show; write(q('note'),showCond?t[1]:'');
     var vh=Math.min(h,w*16/9), text=(h-vh)/2+vh*CAP[v.id]/100, top=h-10-q('label').offsetHeight;
     var up=Math.max(0,Math.ceil(text+10-top)), a=MARK[v.id]/100, m=(h-vh)/2;
     size=1;
@@ -417,9 +417,10 @@ html[lang=en] .sheet .kome:before{content:"*"}
       n.appendChild(g);
     });
   }
+  function number(k){return lang==='ja'?k+'.':'No. '+k;}
   function label(){
     var t=order[cur][lang];
-    $('num').textContent='No. '+(cur+1);
+    $('num').textContent=number(cur+1);
     $('cond').textContent=showCond?t[0]:TEXT[lang].show;
     $('cond').style.opacity=showCond?1:.75;
     write($('note'),showCond?t[1]:'');
