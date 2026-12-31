@@ -46,6 +46,9 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
 #bar #label,#probe .p-label{min-height:34px}
 #label:before{content:"";float:right;width:122px;height:34px}
 #label{flex:1;text-align:left;text-shadow:0 1px 3px #000;min-width:0}
+.sign{display:inline-block;width:1.1em;height:.74em;margin:0 .06em;vertical-align:-.03em;line-height:0}
+.sign.up{width:.68em;height:1em;vertical-align:-.12em}
+.sign svg{display:block;width:100%;height:100%}
 #note{display:block;font-size:14px;line-height:1.5;margin-top:2px}
 #logo{position:absolute;top:8px;left:10px;width:44px;height:44px;border-radius:11px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.5)}
 #logo svg{display:block;width:100%;height:100%}
@@ -280,7 +283,7 @@ html[lang=en] .sheet .kome:before{content:"*"}
       $('bar').parentNode.appendChild(probe);
     }
     var q=function(n){return probe.querySelector('.p-'+n);}, t=v[lang], w=feed.clientWidth, h=tall();
-    q('num').textContent='No. '+(order.indexOf(v)+1); q('cond').textContent=showCond?t[0]:TEXT[lang].show; q('note').textContent=showCond?t[1]:'';
+    q('num').textContent='No. '+(order.indexOf(v)+1); q('cond').textContent=showCond?t[0]:TEXT[lang].show; write(q('note'),showCond?t[1]:'');
     var vh=Math.min(h,w*16/9), text=(h-vh)/2+vh*CAP[v.id]/100, top=h-10-q('label').offsetHeight;
     var up=Math.max(0,Math.ceil(text+10-top)), a=MARK[v.id]/100, m=(h-vh)/2;
     size=1;
@@ -396,12 +399,30 @@ html[lang=en] .sheet .kome:before{content:"*"}
     if(it.video.paused){paused=false;start();}
     else{paused=true;it.video.pause();it.play.hidden=false;noHint();}
   }
+  /* 解説の中の矢印は、機種の書体で大きさが変わらないように図で描く */
+  var SIGN={'→':'M2 8H21M14.5 2 21 8l-6.5 6','←':'M22 8H3M9.5 2 3 8l6.5 6','➤':'M2 1 23 8 2 15 7 8z','↑':'M8 22V3M2 9.5 8 3l6 6.5'};
+  function write(n,t){
+    n.innerHTML='';
+    /* 括弧と矢印が行の変わり目で離れないよう、ひとまとまりにする */
+    t.split(/([（(][→←➤↑][凹凸]?[）),、])/).forEach(function(w){
+      var c=n; if(/^[（(][→←➤↑]/.test(w)){c=document.createElement('span'); c.style.whiteSpace='nowrap'; n.appendChild(c);}
+      draw(c,w);
+    });
+  }
+  function draw(n,t){
+    t.split(/([→←➤↑])/).forEach(function(x){
+      if(!SIGN[x]){if(x) n.appendChild(document.createTextNode(x)); return;}
+      var up=x==='↑', g=document.createElement('span'); g.className='sign'+(up?' up':''); g.setAttribute('role','img'); g.setAttribute('aria-label',x);
+      g.innerHTML='<svg viewBox="0 0 '+(up?'16 24':'24 16')+'"><path d="'+SIGN[x]+'" '+(x==='➤'?'fill="#fff"':'fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"')+'/></svg>';
+      n.appendChild(g);
+    });
+  }
   function label(){
     var t=order[cur][lang];
     $('num').textContent='No. '+(cur+1);
     $('cond').textContent=showCond?t[0]:TEXT[lang].show;
     $('cond').style.opacity=showCond?1:.75;
-    $('note').textContent=showCond?t[1]:'';
+    write($('note'),showCond?t[1]:'');
   }
   /* 左上の題字: 1行目は2行目より少し短くして左揃え、全体はアイコン（高さ44px）の上下中央 */
   function ink(t,w){
