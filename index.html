@@ -35,10 +35,14 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
 #side{position:absolute;top:25px;right:6px;display:flex}
 #side .ic{position:relative;z-index:0;margin:0!important;background:none!important;font-size:16px}
 #side .ic:before{content:"";position:absolute;z-index:-1;top:6px;left:6px;right:6px;bottom:6px;border-radius:50%;background:rgba(0,0,0,.55)}
+#side .ic{width:40px}
+#side .ic:before{left:4px;right:4px}
 #side .ic svg{width:16px;height:16px}
+#side #auto svg{width:22px;height:22px}
+#side #auto[aria-pressed=true]:before{background:#c8321f}
 #num,#cond{position:relative}
 #bar #label{min-height:34px}
-#label:before{content:"";float:right;width:88px;height:34px}
+#label:before{content:"";float:right;width:122px;height:34px}
 #label{flex:1;text-align:left;text-shadow:0 1px 3px #000;min-width:0}
 #note{display:block;font-size:14px;line-height:1.5;margin-top:2px}
 #logo{position:absolute;top:8px;left:10px;width:44px;height:44px;border-radius:11px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.5)}
@@ -96,6 +100,7 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
   <div id="bar">
     <button id="label" type="button" aria-label="条件の表示を切り替える"><span id="num"></span><span id="cond"></span><span id="note"></span></button>
     <div id="side">
+    <button id="auto" class="ic" type="button" aria-pressed="false"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M17.9 7.2A7.9 7.9 0 1 0 18.9 11" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M19.6 3.2v5.2h-5.2z" fill="#fff"/><path d="M9 7.6v6.8l5.4-3.4z" fill="#fff"/></svg></button>
     <button id="openList" class="ic" type="button" aria-label="一覧"><svg viewBox="0 0 22 22" fill="#fff"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="13" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
     <button id="openHelp" class="ic" type="button" aria-label="このアプリについて">？</button>
     </div>
@@ -219,11 +224,11 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
     {id:'100', ja:['吸気・両上肢挙上','慢性左心不全の増悪疑い。二峰性の陥凹が吸気で隆起に変化。両手を挙げると襟で頚部が隠れるため、挙上は左手だけに'], en:['Inspiration, both arms raised','Suspected worsening left HF. Double descents turn outward on inspiration. Raising both arms lets the collar hide the neck.']}
   ];
   var TEXT = {
-    ja:{title:'座位で診る心不全の頚静脈図鑑',n1:'座位で診る心不全の',n2:'頚静脈',n3:'図鑑',hint:'スワイプで次へ',turn:'スマホを縦にしてください',list:'一覧',show:'解説を表示',mix:'順番をランダムにする',unmix:'元の順番に戻す',sep:'／',
+    ja:{title:'座位で診る心不全の頚静脈図鑑',n1:'座位で診る心不全の',n2:'頚静脈',n3:'図鑑',hint:'スワイプで次へ',auto:'自動再生',on:'自動再生 オン',off:'自動再生 オフ',turn:'スマホを縦にしてください',list:'一覧',show:'解説を表示',mix:'順番をランダムにする',unmix:'元の順番に戻す',sep:'／',
       about:[['作成者','2027年　川﨑達也\n松下記念病院（大阪）\n身体所見普及委員会代表\nフィジカル広場LIVE主催','https://physical-square-live.peatix.com/'],
         ['友達に紹介','カメラで読み取ると、このアプリが開きます。','https://ponde3110.github.io/heart_failure_jvp100/','qr.png'],
         ['免責事項ほか','頚静脈所見の解釈は必ずしも一義的ではないため、本アプリに掲載された情報に基づいて生じたいかなる損害についても、一切の責任を負いかねます。\n動画はすべて、ご本人からオンライン公開の同意を得て掲載しています。']]},
-    en:{title:'Heart Failure JVP Atlas: Seated',n1:'HF, Seated',n2:'JVP',n3:'Atlas',hint:'Swipe up for next',turn:'Please turn your phone upright',list:'All videos',show:'Show notes',mix:'Random order',unmix:'Restore order',sep:'/',
+    en:{title:'Heart Failure JVP Atlas: Seated',n1:'HF, Seated',n2:'JVP',n3:'Atlas',hint:'Swipe up for next',auto:'Autoplay',on:'Autoplay on',off:'Autoplay off',turn:'Please turn your phone upright',list:'All videos',show:'Show notes',mix:'Random order',unmix:'Restore order',sep:'/',
       about:[['Created by','Tatsuya Kawasaki, 2027\nMatsushita Memorial Hospital, Japan\nChair, Physical Exam Promotion Committee\nHost of Physical Square LIVE','https://physical-square-live.peatix.com/'],
         ['Share with friends','Scan with a camera to open this app.','https://ponde3110.github.io/heart_failure_jvp100/','qr.png'],
         ['Disclaimer and consent','Interpretation of jugular venous findings is not always definitive. We assume no liability for any damages arising from information provided in this application.\nAll patients consented to online publication.']]}
@@ -233,7 +238,7 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
   function load(k){try{return localStorage.getItem(k);}catch(e){return null;}}
   function save(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 
-  var feed=$('feed'), order=VIDEOS.slice(), cur=-1, mixed=false, showCond=load('jvp-cond')!=='0', lang=load('jvp-lang')==='en'?'en':'ja', items=[], paused=false;
+  var feed=$('feed'), order=VIDEOS.slice(), cur=-1, mixed=false, showCond=load('jvp-cond')!=='0', lang=load('jvp-lang')==='en'?'en':'ja', items=[], paused=false, auto=false, plays=0, held=false, lock=null, tipT=0;
 
   function build(){
     items.forEach(function(it,k){detach(k);}); feed.innerHTML=''; items=[]; cur=-1;
@@ -277,6 +282,7 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
     x.disableRemotePlayback=true; x.preload='auto';
     x.onerror=function(){ if(it.video===x&&x.src.indexOf('blob:')===0){files[it.v.id]='x'; x.src=direct; if(items[cur]===it) start();} };
     x.src=u&&u!=='x'?u:direct;
+    x.onended=function(){ended(it,x);};
     x.setAttribute('aria-label',it.v.id+' '+it.v[lang][0]);
     it.el.insertBefore(x,it.play); it.video=x;
     if(i!==cur) prime(it);
@@ -294,13 +300,33 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
   /* 再生マークは、少し待って再試行しても本当に止められている時だけ出す */
   function start(again){
     var it=items[cur], x=it&&it.video; if(!x) return;
-    it.play.hidden=true;
+    it.play.hidden=true; x.loop=!auto;
     var r=x.play();
     if(r&&r['catch']) r['catch'](function(e){
       if(items[cur]!==it||it.video!==x||paused) return;
       if((again||0)<3) setTimeout(function(){if(items[cur]===it&&it.video===x&&x.paused&&!paused) start((again||0)+1);},250);
       else if(e.name==='NotAllowedError'){it.play.hidden=false;paused=true;noHint();}
     });
+  }
+  /* 自動再生: 最後まで流れたら次へ。8秒未満の動画は、解説を読めるよう2回流す */
+  function ended(it,x){
+    if(!auto||items[cur]!==it||it.video!==x||paused) return;
+    plays++;
+    if(held||(plays<2&&x.duration<8)) start(); else go(cur+1,true);
+  }
+  function awake(){ /* 自動再生の間は、画面が暗くならないようにする（対応している端末のみ） */
+    if(auto&&!document.hidden){ if(navigator.wakeLock&&!lock) navigator.wakeLock.request('screen').then(function(k){if(!auto){k.release();return;} lock=k; k.addEventListener('release',function(){lock=null;});})['catch'](function(){}); }
+    else if(lock){lock.release(); lock=null;}
+  }
+  function tip(t){
+    var h=$('hint'); h.firstElementChild.textContent=t; h.style.opacity=1;
+    clearTimeout(tipT); tipT=setTimeout(noHint,1300);
+  }
+  function setAuto(){
+    auto=!auto; plays=0; $('auto').setAttribute('aria-pressed',auto); awake();
+    var x=items[cur]&&items[cur].video; if(x) x.loop=!auto;
+    if(auto||(x&&x.ended)){paused=false; start();}
+    tip(TEXT[lang][auto?'on':'off']);
   }
   function toggle(){
     var it=items[cur]; if(!it||!it.video||(this&&this.className==='item'&&(this!==it.el||Date.now()-moved<350))) return;
@@ -335,6 +361,7 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
     lang=l; save('jvp-lang',l); document.documentElement.lang=l; document.title=TEXT[l].title;
     $('ja').setAttribute('aria-pressed',l==='ja'); $('en').setAttribute('aria-pressed',l==='en');
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'),function(n){n.textContent=TEXT[l][n.getAttribute('data-t')];});
+    $('auto').setAttribute('aria-label',TEXT[l].auto);
     drawMark(TEXT[l].n1,TEXT[l].n2,TEXT[l].n3); $('name').setAttribute('aria-label',TEXT[l].title);
     var a=$('about'); a.innerHTML='';
     TEXT[l].about.forEach(function(x){
@@ -349,7 +376,7 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
   function select(i){
     if(i===cur||!items[i]) return;
     if(cur>=0) noHint(); else setTimeout(noHint,4000);
-    cur=i; paused=false;
+    cur=i; paused=false; plays=0;
     items.forEach(function(it,k){
       if(!near(k,BACK,AHEAD)) detach(k);
       else if(k!==i&&it.video){it.video.pause(); it.play.hidden=true; setTimeout(function(){if(it.video&&items[cur]!==it&&it.video.currentTime>0) it.video.currentTime=0;},600);}
@@ -378,7 +405,8 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
     moved=Date.now(); select(wrap(Math.round(feed.scrollTop/tall())-1));
     clearTimeout(settle); settle=setTimeout(home,90);
   });
-  feed.addEventListener('touchstart',home,{passive:true});
+  feed.addEventListener('touchstart',function(){held=true; home();},{passive:true});
+  ['touchend','touchcancel'].forEach(function(n){feed.addEventListener(n,function(e){held=e.touches.length>0;},{passive:true});});
   window.addEventListener('resize',function(){feed.scrollTop=(cur+1)*tall();});
 
   function open(id){
@@ -411,6 +439,7 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
   $('label').addEventListener('click',function(){showCond=!showCond; save('jvp-cond',showCond?'1':'0'); label();});
   $('ja').addEventListener('click',function(){setLang('ja');});
   $('en').addEventListener('click',function(){setLang('en');});
+  $('auto').addEventListener('click',setAuto);
   $('openList').addEventListener('click',function(){open('list');});
   $('logo').addEventListener('click',function(){open('help');});
   $('name').addEventListener('click',function(){open('help');});
@@ -426,6 +455,7 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
     else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle();}
   });
   document.addEventListener('visibilitychange',function(){
+    awake();
     if(!document.hidden&&!paused&&$('list').hidden&&$('help').hidden) start();
   });
 
