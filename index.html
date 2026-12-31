@@ -325,14 +325,16 @@ html[lang=en] .sheet .kome:before{content:"*"}
     edge(order[0]);
   }
   /* 先の動画を丸ごと取り込み、最初のコマまで準備しておく。離れた動画は手放す（100本でも軽くするため） */
-  var BACK=1, AHEAD=1, STOCK=4, files={}, loading=false, moved=0, spare=[], blocked=false, seen={x:null,t:0,b:0,at:0,step:0};
+  /* iPad・iPhone は、画面の外で準備した動画が「再生中」のまま固まることがあるため、1本目と同じ手順（画面で止まってから新しく1本だけ読み込む）で始める */
+  var IOS=/iP(ad|hone|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), calm=0;
+  var BACK=IOS?0:1, AHEAD=IOS?0:1, STOCK=4, files={}, loading=false, moved=0, spare=[], blocked=false, seen={x:null,t:0,b:0,at:0,step:0};
   function wrap(i){var n=items.length; return ((i%n)+n)%n;}
   function near(k,back,ahead){var f=wrap(k-cur); return f<=ahead||items.length-f<=back;}
   function kept(id){for(var k=0;k<items.length;k++) if(items[k].v.id===id) return near(k,2,STOCK); return false;}
   function stock(){
     var id,k;
     for(id in files) if(files[id]&&files[id]!=='x'&&!kept(id)){URL.revokeObjectURL(files[id]);delete files[id];}
-    if(loading||!window.fetch||!window.URL) return;
+    if(IOS||loading||!window.fetch||!window.URL) return;
     var want=[cur+1,cur-1,cur+2,cur+3,cur+4];
     for(k=0;k<want.length;k++){var w=items[wrap(want[k])]; id=w.v.id; if(!files[id]&&!w.video) break; id=null;}
     if(!id) return;
@@ -366,7 +368,7 @@ html[lang=en] .sheet .kome:before{content:"*"}
   function detach(i){
     var it=items[i], x=it.video; if(!x) return;
     x.onerror=x.onended=null; x.pause(); x.removeAttribute('src'); x.load();
-    it.el.removeChild(x); it.video=null; it.play.hidden=true; spare.push(x);
+    it.el.removeChild(x); it.video=null; it.play.hidden=true; if(!IOS||x.free) spare.push(x);
   }
   /* 再生マークは、少し待って再試行しても本当に止められている時だけ出す */
   function start(again){
@@ -393,7 +395,8 @@ html[lang=en] .sheet .kome:before{content:"*"}
     if(b!==seen.b){seen.b=b; seen.at=now; return;}
     if(now-seen.at<(x.paused||x.readyState>2?900:6000)) return;
     seen.step++;
-    if(seen.step>1&&seen.step<5){ /* 読み込み直す */
+    if(IOS&&seen.step<8){if(seen.step%2){x.pause(); start(); seen.at=now; return;} var n=seen.step; renew(); seen={x:it.video,id:it.v.id,t:0,b:0,at:now,step:n};}
+    else if(seen.step>1&&seen.step<5){ /* 読み込み直す */
       if(x.src.indexOf('blob:')===0) files[it.v.id]='x';
       x.src='v/'+it.v.id+'.mp4'; x.load();
     } else if(seen.step>4){it.play.hidden=false; blocked=true; seen.at=now; return;}
@@ -401,11 +404,21 @@ html[lang=en] .sheet .kome:before{content:"*"}
     start();
   }
   setInterval(watch,300);
+  /* 住所の後ろに ?check を付けた時だけ、再生の状態を画面に出す（不具合の調査用） */
+  if(/[?&]check/.test(location.search)){
+    var log=document.createElement('div'); log.style.cssText='position:absolute;top:64px;left:8px;right:8px;z-index:4;font:12px/1.5 monospace;background:rgba(0,0,0,.75);color:#8f8;padding:6px 8px;pointer-events:none;word-break:break-all';
+    document.body.appendChild(log);
+    setInterval(function(){
+      var it=items[cur], x=it&&it.video, q=x&&x.getVideoPlaybackQuality?x.getVideoPlaybackQuality().totalVideoFrames:'-';
+      log.textContent='v3 '+(IOS?'iOS':'other')+' | '+(x?'paused:'+x.paused+' time:'+x.currentTime.toFixed(2)+' ready:'+x.readyState+' net:'+x.networkState+' frames:'+q+' buf:'+(x.buffered.length?x.buffered.end(0).toFixed(1):0)+' err:'+(x.error?x.error.code:0)+' '+x.src.slice(0,4)+' size:'+x.videoWidth+'x'+x.videoHeight:'no video')+' | step:'+seen.step+' blocked:'+blocked+' | '+navigator.userAgent;
+    },300);
+  }
   /* 端末に止められている時は、タップの機会に手持ちの部品をまとめて再生できるようにする */
   function unlock(){
     if(!blocked) return;
     while(spare.length+items.filter(function(it){return it.video;}).length<BACK+AHEAD+2) spare.push(make());
-    spare.forEach(function(x){x.load();});
+    spare.forEach(function(x){x.load(); x.free=true;});
+    if(items[cur]&&items[cur].video) items[cur].video.free=true;
     items.forEach(function(it,k){if(it.video&&k!==cur) prime(it);});
   }
   document.addEventListener('click',unlock,true);
@@ -431,7 +444,7 @@ html[lang=en] .sheet .kome:before{content:"*"}
   }
   function toggle(){
     var it=items[cur]; if(!it||!it.video||(this&&this.className==='item'&&(this!==it.el||Date.now()-moved<350))) return;
-    if(it.video.paused){paused=false;start();}
+    if(it.video.paused){paused=false; if(IOS&&it.video.currentTime<.05) renew().free=true; start();}
     else{paused=true;it.video.pause();it.play.hidden=false;noHint();}
   }
   /* 解説の中の矢印は、機種の書体で大きさが変わらないように図で描く */
@@ -506,6 +519,8 @@ html[lang=en] .sheet .kome:before{content:"*"}
     if(cur>=0){label(); raiseAll();}
   }
   function noHint(){$('hint').style.opacity=0;}
+  function later(){clearTimeout(calm); calm=setTimeout(function(){calm=0; attach(cur); if(!paused&&!covered()) start();},160);}
+  function renew(){var it=items[cur]; detach(cur); attach(cur); return it.video;}
   function select(i){
     if(i===cur||!items[i]) return;
     if(cur>=0) noHint(); else setTimeout(noHint,4000);
@@ -515,9 +530,13 @@ html[lang=en] .sheet .kome:before{content:"*"}
       else if(k!==i&&it.video){it.video.pause(); it.play.hidden=true; setTimeout(function(){if(it.video&&items[cur]!==it&&it.video.currentTime>0) it.video.currentTime=0;},600);}
       if(near(k,3,5)) it.img.loading='eager';
     });
-    attach(i); ready();
-    if(items[i].video.currentTime>.3) items[i].video.currentTime=0;
-    label(); start(); stock();
+    if(IOS) later();
+    else {
+      attach(i); ready();
+      if(items[i].video.currentTime>.3) items[i].video.currentTime=0;
+      start(); stock();
+    }
+    label();
     raiseAll();
     if(!mixed) save('jvp-last',order[i].id);
   }
@@ -536,7 +555,7 @@ html[lang=en] .sheet .kome:before{content:"*"}
     else {clearTimeout(settle); settle=setTimeout(home,120);}
   }
   feed.addEventListener('scroll',function(){
-    moved=Date.now(); select(wrap(Math.round(feed.scrollTop/tall())-1));
+    moved=Date.now(); if(calm) later(); select(wrap(Math.round(feed.scrollTop/tall())-1));
     clearTimeout(settle); settle=setTimeout(home,90);
   });
   feed.addEventListener('touchstart',function(){held=true; home();},{passive:true});
