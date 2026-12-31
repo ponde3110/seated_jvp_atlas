@@ -2,7 +2,7 @@
 
 Heart Failure JVP Atlas: Seated
 
-https://ponde3110.github.io/heart_failure_jvp100/
+https://ponde3110.github.io/seated_jvp_atlas/
 
 医療者の学習用アプリです。診断のためのものではありません。動画はすべて、ご本人からオンライン公開の同意を得て掲載しています。
 
