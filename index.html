@@ -319,21 +319,16 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
     var m=c.measureText(t), ok=typeof m.actualBoundingBoxAscent==='number';
     return {l:ok?-m.actualBoundingBoxLeft/100:0, r:(ok?m.actualBoundingBoxRight:m.width)/100, a:ok?m.actualBoundingBoxAscent/100:.75, d:ok?m.actualBoundingBoxDescent/100:0};
   }
-  /* 「図鑑」を載せる平らな本の表紙: 赤い表紙と、背の側の金色の線 */
-  function book(x,y,w,h,v){
-    function R(a,b,c,d,r,f){return '<rect x="'+a.toFixed(2)+'" y="'+b.toFixed(2)+'" width="'+c.toFixed(2)+'" height="'+d.toFixed(2)+'" rx="'+r+'" fill="'+f+'"/>';}
-    return R(x,y,w,h,3,'#c8321f')+R(x+v,y+.6,.9,h-1.2,0,'#f3c96b');
-  }
   function drawMark(t1,t2,t3){
-    var H=44, body=35.4, n=.93, gap=5, p=ink(t1,700), q=ink(t2,900), z=ink(t3,900), D=.86, px=.24, py=.2, sp=.26, sv=.2;
-    var bw=(z.r-z.l)*D+px*2+sv, bh=(z.a+z.d)*D+py*2, w2=(q.r-q.l)+sp+bw, k=n*(p.a+p.d)/(p.r-p.l);
+    var H=44, body=35.4, n=.93, gap=5, p=ink(t1,700), q=ink(t2,900), z=ink(t3,900), D=.88, px=.3, py=.2, sp=.24;
+    var bw=(z.r-z.l)*D+px*2, bh=(z.a+z.d)*D+py*2, w2=(q.r-q.l)+sp+bw, k=n*(p.a+p.d)/(p.r-p.l);
     var h2=Math.max(bh,q.a+q.d), s=(body-gap)/(h2+w2*k), W=s*w2, f=n*W/(p.r-p.l), top=(H-body)/2, mid=H-top-s*h2/2;
     var by=mid+s*(q.a-q.d)/2, bx=W-s*bw, zy=mid+s*D*(z.a-z.d)/2;
     function T(x,y,size,wt,t){return '<text x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" font-size="'+size.toFixed(2)+'" font-weight="'+wt+'" fill="#fff">'+t+'</text>';}
     var m=$('mark'); m.setAttribute('width',W.toFixed(1)); m.setAttribute('viewBox','0 0 '+W.toFixed(1)+' '+H);
     m.innerHTML='<g>'+T(-p.l*f,top+p.a*f,f,700,t1)+T(-q.l*s,by,s,900,t2)+'</g>'+
-      book(bx,mid-s*bh/2,s*bw,s*bh,s*sv)+
-      T(bx+s*(sv+bw)/2,zy,s*D,900,t3).replace('<text','<text text-anchor="middle" style="text-shadow:none"');
+      '<rect x="'+bx.toFixed(2)+'" y="'+(mid-s*bh/2).toFixed(2)+'" width="'+(s*bw).toFixed(2)+'" height="'+(s*bh).toFixed(2)+'" rx="5" fill="#c8321f"/>'+
+      T(bx+s*bw/2,zy,s*D,900,t3).replace('<text','<text text-anchor="middle" style="text-shadow:none"');
   }
   function setLang(l){
     lang=l; save('jvp-lang',l); document.documentElement.lang=l; document.title=TEXT[l].title;
