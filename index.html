@@ -225,11 +225,11 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
     {id:'100', ja:['吸気・両上肢挙上','慢性左心不全の増悪疑い。二峰性の陥凹が吸気で隆起に変化。両手を挙げると襟で頚部が隠れるため、挙上は左手だけに'], en:['Inspiration, both arms raised','Suspected worsening left HF. Double descents turn outward on inspiration. Raising both arms lets the collar hide the neck.']}
   ];
   var TEXT = {
-    ja:{title:'座位で診る心不全の頚静脈図鑑',n1:'座位で診る心不全の',n2:'頚静脈',n3:'図鑑',hint:'スワイプで次へ',auto:'自動再生',on:'自動再生 オン',off:'自動再生 オフ',turn:'スマホを縦にしてください',list:'一覧',show:'解説を表示',mix:'順番をランダムにする',unmix:'元の順番に戻す',sep:'／',
+    ja:{title:'座位で診る心不全の頚静脈図鑑',n1:'座位で診る心不全の',n2:'頚静脈',n3:'図鑑',hint:'スワイプで次へ',auto:'自動再生',on:'自動再生 オン',off:'自動再生 オフ',turn:'スマホを縦にしてください',list:'一覧',show:'解説を表示',mix:'順番をランダムにする',unmix:'元の順番に戻す',
       about:[['作成者','2027年　川﨑達也\n松下記念病院（大阪）\n身体所見普及委員会代表\nフィジカル広場LIVE主催','https://physical-square-live.peatix.com/'],
         ['友達に紹介','カメラで読み取ると、このアプリが開きます。','https://ponde3110.github.io/heart_failure_jvp100/','qr.png'],
         ['免責事項ほか','頚静脈所見の解釈は必ずしも一義的ではないため、本アプリに掲載された情報に基づいて生じたいかなる損害についても、一切の責任を負いかねます。\n動画はすべて、ご本人からオンライン公開の同意を得て掲載しています。']]},
-    en:{title:'Heart Failure JVP Atlas: Seated',n1:'HF, Seated',n2:'JVP',n3:'Atlas',hint:'Swipe up for next',auto:'Autoplay',on:'Autoplay on',off:'Autoplay off',turn:'Please turn your phone upright',list:'All videos',show:'Show notes',mix:'Random order',unmix:'Restore order',sep:'/',
+    en:{title:'Heart Failure JVP Atlas: Seated',n1:'HF, Seated',n2:'JVP',n3:'Atlas',hint:'Swipe up for next',auto:'Autoplay',on:'Autoplay on',off:'Autoplay off',turn:'Please turn your phone upright',list:'All videos',show:'Show notes',mix:'Random order',unmix:'Restore order',
       about:[['Created by','Tatsuya Kawasaki, 2027\nMatsushita Memorial Hospital, Japan\nChair, Physical Exam Promotion Committee\nHost of Physical Square LIVE','https://physical-square-live.peatix.com/'],
         ['Share with friends','Scan with a camera to open this app.','https://ponde3110.github.io/heart_failure_jvp100/','qr.png'],
         ['Disclaimer and consent','Interpretation of jugular venous findings is not always definitive. We assume no liability for any damages arising from information provided in this application.\nAll patients consented to online publication.']]}
@@ -252,7 +252,7 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
       $('bar').parentNode.appendChild(probe);
     }
     var q=function(n){return probe.querySelector('.p-'+n);}, t=v[lang], w=feed.clientWidth, h=tall();
-    q('num').textContent='100'+TEXT[lang].sep+'100'; q('cond').textContent=showCond?t[0]:TEXT[lang].show; q('note').textContent=showCond?t[1]:'';
+    q('num').textContent='No. '+(order.indexOf(v)+1); q('cond').textContent=showCond?t[0]:TEXT[lang].show; q('note').textContent=showCond?t[1]:'';
     var vh=Math.min(h,w*16/9), text=(h-vh)/2+vh*CAP[v.id]/100, top=h-10-q('label').offsetHeight;
     return Math.max(0,Math.ceil(text+4-top));
   }
@@ -356,7 +356,7 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
   }
   function label(){
     var t=order[cur][lang];
-    $('num').textContent=(cur+1)+TEXT[lang].sep+order.length;
+    $('num').textContent='No. '+(cur+1);
     $('cond').textContent=showCond?t[0]:TEXT[lang].show;
     $('cond').style.opacity=showCond?1:.75;
     $('note').textContent=showCond?t[1]:'';
