@@ -25,13 +25,14 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
 #app{position:relative;height:100vh;height:100dvh;margin:0 auto;max-width:620px;overflow:hidden}
 #feed{height:100%;overflow-y:scroll;-webkit-overflow-scrolling:touch;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
 #feed::-webkit-scrollbar{display:none}
-.item{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000}
+.item{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden}
 .item video,.item img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}
 .item video::-webkit-media-controls,.item video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .item .play{position:absolute;top:50%;left:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(0,0,0,.55);pointer-events:none}
 .item .play:after{content:"";position:absolute;left:33px;top:24px;border-left:28px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
-#bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;padding:30px 10px 10px 14px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78) 40%);pointer-events:none}
+#bar,#probe{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;padding:30px 10px 10px 14px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78) 40%);pointer-events:none}
 #bar button{pointer-events:auto;min-height:44px}
+#probe{visibility:hidden}
 #side{position:absolute;top:25px;right:6px;display:flex}
 #side .ic{position:relative;z-index:0;margin:0!important;background:none!important;font-size:16px}
 #side .ic:before{content:"";position:absolute;z-index:-1;top:6px;left:6px;right:6px;bottom:6px;border-radius:50%;background:rgba(0,0,0,.55)}
@@ -41,7 +42,7 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
 #side #auto svg{width:22px;height:22px}
 #side #auto[aria-pressed=true]:before{background:#c8321f}
 #num,#cond{position:relative}
-#bar #label{min-height:34px}
+#bar #label,#probe .p-label{min-height:34px}
 #label:before{content:"";float:right;width:122px;height:34px}
 #label{flex:1;text-align:left;text-shadow:0 1px 3px #000;min-width:0}
 #note{display:block;font-size:14px;line-height:1.5;margin-top:2px}
@@ -240,6 +241,26 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
 
   var feed=$('feed'), order=VIDEOS.slice(), cur=-1, mixed=false, showCond=load('jvp-cond')!=='0', lang=load('jvp-lang')==='en'?'en':'ja', items=[], paused=false, auto=false, plays=0, held=false, lock=null, tipT=0;
 
+  /* 映像に焼き込まれた文字の下端（映像の高さに対する％）。解説と重なる時だけ、映像を上へずらす */
+  var CAP={'002':81,'003':81,'005':82,'006':75,'007':83,'008':84,'010':83,'011':83,'013':83,'014':82,'015':93,'016':83,'017':82,'019':75,'020':75,'021':83,'022':83,'023':85,'024':83,'025':72,'026':83,'027':81,'028':75,'029':74,'032':77,'033':74,'034':81,'035':75,'036':83,'037':89,'038':89,'039':92,'040':96,'041':94,'042':81,'043':88,'045':78,'047':80,'048':84,'051':85,'052':87,'053':81,'054':74,'055':91,'056':75,'057':83,'058':83,'059':98,'060':86,'061':95,'062':84,'063':89,'065':92,'066':94,'067':74,'068':75,'069':82,'070':63,'072':72,'073':76,'075':98,'076':87,'077':96,'078':95,'079':97,'080':89,'081':95,'082':81,'084':94,'085':83,'086':74,'087':95,'088':99,'089':82,'091':76,'092':88,'093':76,'095':88,'096':77,'097':69,'098':98,'099':80,'100':75}, probe=null;
+  function lift(v){
+    if(!CAP[v.id]) return 0;
+    if(!probe){
+      probe=$('bar').cloneNode(true); probe.id='probe'; probe.setAttribute('aria-hidden','true');
+      var sd=probe.querySelector('#side'); sd.parentNode.removeChild(sd);
+      Array.prototype.forEach.call(probe.querySelectorAll('[id]'),function(n){n.className+=' p-'+n.id;});
+      $('bar').parentNode.appendChild(probe);
+    }
+    var q=function(n){return probe.querySelector('.p-'+n);}, t=v[lang], w=feed.clientWidth, h=tall();
+    q('num').textContent='100'+TEXT[lang].sep+'100'; q('cond').textContent=showCond?t[0]:TEXT[lang].show; q('note').textContent=showCond?t[1]:'';
+    var vh=Math.min(h,w*16/9), text=(h-vh)/2+vh*CAP[v.id]/100, top=h-10-q('label').offsetHeight;
+    return Math.max(0,Math.ceil(text+4-top));
+  }
+  function raise(el,v){var d=lift(v); Array.prototype.forEach.call(el.querySelectorAll('img,video'),function(n){n.style.transform=d?'translateY(-'+d+'px)':'';});}
+  function raiseAll(){
+    items.forEach(function(it,k){if(near(k,3,5)) raise(it.el,it.v);});
+    if(items.length){raise(feed.firstElementChild,order[order.length-1]); raise(feed.lastElementChild,order[0]);}
+  }
   function build(){
     items.forEach(function(it,k){detach(k);}); feed.innerHTML=''; items=[]; cur=-1;
     /* 両端に、最後と最初の動画の写しを置く。写しに着いたら本物へ移すので、輪のようにつながる */
@@ -284,7 +305,7 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
     x.src=u&&u!=='x'?u:direct;
     x.onended=function(){ended(it,x);};
     x.setAttribute('aria-label',it.v.id+' '+it.v[lang][0]);
-    it.el.insertBefore(x,it.play); it.video=x;
+    it.el.insertBefore(x,it.play); it.video=x; x.style.transform=it.img.style.transform;
     if(i!==cur) prime(it);
   }
   /* 画面の外で一度だけ動かして止め、最初のコマを用意する */
@@ -370,7 +391,7 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
       if(x[3]){var g=document.createElement('img'); g.className='qr'; g.src=x[3]; g.alt=TEXT[l].title+' QR'; a.appendChild(g); a.appendChild(document.createElement('br'));}
       if(x[2]){var k=document.createElement('a'); k.href=x[2]; k.target='_blank'; k.rel='noopener'; k.textContent=x[2]; a.appendChild(k);}
     });
-    if(cur>=0) label();
+    if(cur>=0){label(); raiseAll();}
   }
   function noHint(){$('hint').style.opacity=0;}
   function select(i){
@@ -385,6 +406,7 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
     attach(i); ready();
     if(items[i].video.currentTime>.3) items[i].video.currentTime=0;
     label(); start(); stock();
+    raiseAll();
     if(!mixed) save('jvp-last',order[i].id);
   }
   /* 画面の高さには小数の端数があり、100本分たまるとずれるため、実際の高さで計算する */
@@ -407,7 +429,7 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
   });
   feed.addEventListener('touchstart',function(){held=true; home();},{passive:true});
   ['touchend','touchcancel'].forEach(function(n){feed.addEventListener(n,function(e){held=e.touches.length>0;},{passive:true});});
-  window.addEventListener('resize',function(){feed.scrollTop=(cur+1)*tall();});
+  window.addEventListener('resize',function(){feed.scrollTop=(cur+1)*tall(); raiseAll();});
 
   function open(id){
     if(items[cur]&&items[cur].video) items[cur].video.pause();
@@ -436,7 +458,7 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
     items.forEach(function(_,k){detach(k);});
     build(); close(); go(0);
   });
-  $('label').addEventListener('click',function(){showCond=!showCond; save('jvp-cond',showCond?'1':'0'); label();});
+  $('label').addEventListener('click',function(){showCond=!showCond; save('jvp-cond',showCond?'1':'0'); label(); raiseAll();});
   $('ja').addEventListener('click',function(){setLang('ja');});
   $('en').addEventListener('click',function(){setLang('en');});
   $('auto').addEventListener('click',setAuto);
