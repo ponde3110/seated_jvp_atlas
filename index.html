@@ -80,7 +80,8 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
 .sheet p{margin:0}
 .qr{width:180px;height:180px;margin:10px 0 4px;border-radius:8px;background:#fff}
 .sheet a{color:#ffb4a8;word-break:break-all;display:inline-block;padding:4px 0}
-#steps a{color:#5eb0ff}
+#steps h3 span{color:#fff}
+#steps a{color:#5eb0ff;padding:6px 4px;margin:0 -2px}
 .sheet ol{margin:6px 0 0;padding:0;list-style:none}
 .sheet li{display:flex;align-items:center;margin-top:10px;font-size:18px;font-weight:700;line-height:1.4}
 .sheet li b{flex:none;width:30px;height:30px;margin-right:12px;border-radius:50%;background:#c8321f;text-align:center;line-height:30px;font-size:16px}
@@ -142,10 +143,10 @@ html[lang=en] .sheet .kome:before{content:"*"}
     {id:'005', ja:['吸気・左上肢挙上','坂道で息切れのある慢性左心不全。安静時は拍動なし、吸気で二峰性の陥凹が出現して一旦消え、左上肢の挙上で再び出現'], en:['Inspiration, left arm raise','Chronic left HF, breathless uphill. None at rest; double descents on inspiration fade, then return on left arm raise.']},
     {id:'006', ja:['座位→半座位→臥位','拡張型心筋症。内頚静脈の拍動は座位で最も明瞭、体を倒すと不明瞭に。静脈圧が高いと臥位では見えにくい。心不全の悪化'], en:['Sitting to semi-recumbent to supine','DCM. IJV pulsation is clearest seated and fades on reclining: very high pressure can hide it supine. Worsening HF.']},
     {id:'007', ja:['嚥下','改善中の心不全。安静時は拍動が不明瞭、唾液を飲み込んだ直後に出現し、しばらくすると消失'], en:['Swallowing','HF, improving. Pulsation unclear at rest, appears just after swallowing saliva, then fades.']},
-    {id:'008', ja:['安静時・吸気','体重が少し増えた拡張型心筋症。外頚静脈が明瞭に上下し、吸気保持で怒張。心不全マーカーも上昇し、心不全の悪化と診断'], en:['At rest, inspiration','DCM with slight weight gain. EJV moves up and down, then distends on held inspiration. BNP up: worsening HF.']},
+    {id:'008', ja:['安静時・吸気','体重が少し増えた拡張型心筋症。外頚静脈が明瞭に上下し、吸気保持で怒張。BNPも上昇し、心不全の悪化と診断'], en:['At rest, inspiration','DCM with slight weight gain. EJV moves up and down, then distends on held inspiration. BNP up: worsening HF.']},
     {id:'009', ja:['安静時','2週間前からの動悸と息切れ。両側の外頚静脈が怒張し、内頚静脈は速く規則的に陥凹。2:1心房粗動による心不全'], en:['At rest','Palpitations and dyspnea for 2 weeks. Both EJVs distended; fast, regular IJV descents. HF due to 2:1 atrial flutter.']},
     {id:'010', ja:['安静時・吸気','ファロー四徴症術後の息切れ。内頚静脈の陥凹あり、下腿浮腫なし。僧帽弁逆流による急性心不全'], en:['At rest, inspiration','Dyspnea after tetralogy of Fallot repair. IJV descents, no leg edema. Acute HF due to mitral regurgitation.']},
-    {id:'011', ja:['安静時・吸気','慢性閉塞性肺疾患の息切れ増悪。目立つ胸鎖乳突筋の奥に内頚静脈の陥凹、吸気で上縁が上昇。肺疾患は安定、心不全の合併'], en:['At rest, inspiration','COPD, worsening dyspnea. IJV descents behind a prominent SCM; upper level rises on inspiration. COPD stable, HF added.']},
+    {id:'011', ja:['安静時・吸気','慢性閉塞性肺疾患（COPD）の息切れ増悪。目立つ胸鎖乳突筋の奥に内頚静脈の陥凹、吸気で上縁が上昇。肺疾患は安定、心不全の合併'], en:['At rest, inspiration','COPD, worsening dyspnea. IJV descents behind a prominent SCM; upper level rises on inspiration. COPD stable, HF added.']},
     {id:'012', ja:['安静時','同じ方の2場面。前半は右の速い拍動で上室頻拍（フロッグサイン）、後半は左の遅い拍動で徐脈による心不全'], en:['At rest','Same person twice. First: fast right pulsation, SVT (frog sign). Second: slow left pulsation, HF due to bradycardia.']},
     {id:'013', ja:['安静時・吸気','労作時の息切れ。内頚静脈の不規則な陥凹、吸気で外頚静脈の怒張とコリガン脈。大動脈弁逆流と心房細動を伴う心不全'], en:['At rest, inspiration','Dyspnea on exertion. Irregular IJV descents; on inspiration, EJV distension and Corrigan pulse. HF with AR and AF.']},
     {id:'014', ja:['安静時','動悸と息切れ。右は先行する頚静脈のa波、左は頚動脈のコリガン脈。重症大動脈弁逆流による心不全'], en:['At rest','Palpitations and dyspnea. Right: venous a wave, coming first. Left: carotid Corrigan pulse. HF due to severe AR.']},
@@ -161,18 +162,18 @@ html[lang=en] .sheet .kome:before{content:"*"}
     {id:'024', ja:['安静時・吸気','下腿浮腫の悪化。頚部中央の隆起は動脈、二峰性の陥凹は静脈。吸気で変わらないのは動脈。連合弁膜症の心不全'], en:['At rest, inspiration','Worsening leg edema. Outward pulse is arterial, unchanged on inspiration; double descents are venous. HF, multivalvular disease.']},
     {id:'025', ja:['左上肢挙上','難聴で指示が伝わりにくく、息づかいの荒い方。安静時と吸気では判定できず、左上肢の挙上で明瞭な陥凹が出現。心不全'], en:['Left arm raise','Hearing loss, labored breathing. Hard to judge at rest or on inspiration; clear descents on left arm raise. HF.']},
     {id:'026', ja:['吸気→立位','心筋梗塞後。安静時は拍動なし、吸気保持で出現し、そのまま立つと消失。立位で消える例は日常の支障が少ない'], en:['Inspiration, then standing','Prior MI. None at rest, appears on held inspiration, gone on standing. Such patients often have few daily limits.']},
-    {id:'027', ja:['吸気負荷','陳旧性心筋梗塞。本人は変わりないと話すが、吸気保持で拍動が出現。心不全マーカーも上昇しており、心不全の悪化を疑う'], en:['Inspiration','Old MI. Reports no change, but pulsation appears on held inspiration and BNP has risen. Suspected worsening HF.']},
+    {id:'027', ja:['吸気負荷','陳旧性心筋梗塞。本人は変わりないと話すが、吸気保持で拍動が出現。BNPも上昇しており、心不全の悪化を疑う'], en:['Inspiration','Old MI. Reports no change, but pulsation appears on held inspiration and BNP has risen. Suspected worsening HF.']},
     {id:'028', ja:['吸気→立位','慢性心不全。吸気で内頚静脈の拍動が出現し、立つと消失。日常生活に支障なく、長年安定'], en:['Inspiration, then standing','Chronic HFpEF. IJV pulsation appears on inspiration and disappears on standing. Stable for years.']},
     {id:'029', ja:['安静時・吸気','大動脈弁置換術後の息切れ。内頚静脈の拍動は吸気で明瞭に、皮膚の張りは低下。心不全と脱水が共存'], en:['At rest, inspiration','Dyspnea with a prosthetic aortic valve. IJV clearer on inspiration, yet skin turgor is low. HF and dehydration together.']},
     {id:'030', ja:['安静時','なんとなく元気がない慢性心不全。頚部中央の明瞭な隆起は高度三尖弁逆流によるランチシ徴候。心不全の増悪'], en:['At rest','Chronic HF, vaguely unwell. Clear mid-neck outward wave: Lancisi\'s sign of severe TR. Worsening HF.']},
     {id:'031', ja:['安静時','入院中の難治性左心不全。顎の下に内頚静脈の陥凹があり静脈圧は高い一方、手の甲の皮膚の張りは低下し脱水を疑う'], en:['At rest','Inpatient, refractory left HF. IJV descents below the jaw show high pressure, yet poor hand skin turgor suggests dehydration.']},
-    {id:'032', ja:['安静時・吸気','息切れが再発した拡張型心筋症。吸気でも拍動は見えないが、心不全マーカーは著増し心不全の増悪。肥満では見えないことがある'], en:['At rest, inspiration','DCM, recurrent dyspnea. No pulsation even on inspiration, yet BNP soared: worsening HF. Obesity can hide the IJV.']},
+    {id:'032', ja:['安静時・吸気','息切れが再発した拡張型心筋症。吸気でも拍動は見えないが、BNPは著増し心不全の増悪。肥満では見えないことがある'], en:['At rest, inspiration','DCM, recurrent dyspnea. No pulsation even on inspiration, yet BNP soared: worsening HF. Obesity can hide the IJV.']},
     {id:'033', ja:['吸気負荷','息切れが増悪した慢性心不全。安静時は拍動なし、深吸気で鎖骨上窩に陥凹が安定して出現'], en:['Inspiration','Chronic HF, worsening dyspnea. None at rest; steady supraclavicular descents on deep inspiration.']},
     {id:'034', ja:['安静時・吸気','弁置換術後の心不全。安静時の明瞭な陥凹が、吸気では筋の緊張で不明瞭に。静脈圧が正常化したわけではない'], en:['At rest, inspiration','HF after valve replacement. Clear descents at rest blur as the SCM tenses on inspiration. Pressure has not normalized.']},
     {id:'035', ja:['安静時・吸気','息切れ。右だけでなく左にも強い拍動。陥凹が吸気で隆起に変わるため静脈性。圧迫でも消えない非代償性心不全'], en:['At rest, inspiration','Dyspnea. Strong pulsation on the left too; inward becomes outward on inspiration, so venous. Resists compression. HF.']},
     {id:'036', ja:['吸気・前屈','前かがみが苦しい緻密化障害。安静時も吸気でも拍動なし、前屈で拍動と苦しさが同時に出現（ベンドニア）'], en:['Inspiration, bending forward','Noncompaction, breathless on bending. None at rest or on inspiration; pulsation and symptoms appear together (bendopnea).']},
     {id:'037', ja:['安静時・吸気','約2週間続く動悸。外頚静脈がモニター音に合わせて速く陥凹し、吸気で怒張。頻脈の持続による心不全'], en:['At rest, inspiration','Palpitations for 2 weeks. Fast EJV descents match the monitor; distends on inspiration. Tachycardia-induced HF.']},
-    {id:'038', ja:['吸気負荷','慢性左心不全の高齢者。本人は変わりないと話すが、吸気で鎖骨上窩に陥凹が出現。心不全マーカーも上昇し、増悪を疑う'], en:['Inspiration','Older adult with chronic left HF, reports no change. Descents appear on inspiration; BNP has risen. Suspected worsening.']},
+    {id:'038', ja:['吸気負荷','慢性左心不全の高齢者。本人は変わりないと話すが、吸気で鎖骨上窩に陥凹が出現。BNPも上昇し、増悪を疑う'], en:['Inspiration','Older adult with chronic left HF, reports no change. Descents appear on inspiration; BNP has risen. Suspected worsening.']},
     {id:'039', ja:['左上肢挙上','慢性心不全の増悪。重症三尖弁逆流による明瞭な隆起が、左上肢の挙上で上昇し、耳たぶの後ろまで届く'], en:['Left arm raise','Worsening chronic HF. Outward wave of severe TR climbs on left arm raise, reaching behind the earlobe.']},
     {id:'040', ja:['安静時・吸気','息切れ。隆起は吸気でも変わらず動脈、内側の陥凹は吸気で上縁が上がり静脈。弁膜症を伴う高拍出性心不全'], en:['At rest, inspiration','Dyspnea. Outward pulse unchanged on inspiration: arterial. Descents rise: venous. High-output HF with valve disease.']},
     {id:'041', ja:['安静時・吸気','息切れが悪化した慢性左心不全。安静時も吸気でも通常の拍動はなく、期外収縮に伴う隆起（キャノンa波）がときどき出現'], en:['At rest, inspiration','Chronic left HF, worsening dyspnea. No regular pulsation, even on inspiration; occasional cannon a waves from PVCs.']},
@@ -197,12 +198,12 @@ html[lang=en] .sheet .kome:before{content:"*"}
     {id:'060', ja:['左上肢挙上','前日に喘息とされた咳。内頚静脈の陥凹が、左上肢の挙上で隆起に変化。ギャロップも聴取し、急性心不全'], en:['Left arm raise','Cough labeled asthma the day before. IJV descents turn outward on left arm raise; gallop heard. Acute HF.']},
     {id:'061', ja:['吸気負荷','息切れ。内頚静脈の拍動は吸気で上昇。顔を強く横に向けると外頚静脈は筋に押されるため、首の回転はほどほどに'], en:['Inspiration','HF with dyspnea. IJV rises on inspiration. Turning the head too far compresses the EJV, so rotate only modestly.']},
     {id:'062', ja:['左上肢挙上','息切れ。右頚部の大きな隆起が、左上肢を挙げ始めた直後から上昇。弁膜症による慢性心不全の増悪'], en:['Left arm raise','Dyspnea. Large outward wave rises as soon as the left arm is lifted. Worsening chronic HF, valve disease.']},
-    {id:'063', ja:['安静時・吸気','慢性閉塞性肺疾患の息切れ。呼吸と無関係な陥凹は静脈の拍動で、吸気で上縁が上昇し外頚静脈も明瞭に。肺性心'], en:['At rest, inspiration','COPD with dyspnea. Descents unrelated to breathing are venous; they rise on inspiration as the EJV fills. Cor pulmonale.']},
+    {id:'063', ja:['安静時・吸気','慢性閉塞性肺疾患（COPD）の息切れ。呼吸と無関係な陥凹は静脈の拍動で、吸気で上縁が上昇し外頚静脈も明瞭に。肺性心'], en:['At rest, inspiration','COPD with dyspnea. Descents unrelated to breathing are venous; they rise on inspiration as the EJV fills. Cor pulmonale.']},
     {id:'064', ja:['圧迫','労作時の息切れ。頚部の下半分の隆起が、強く圧迫すると消えるため静脈性（ランチシ徴候）。慢性左心不全の増悪'], en:['Compression','Dyspnea on exertion. Outward wave disappears with firm pressure, so venous (Lancisi\'s sign). Worsening chronic left HF.']},
     {id:'065', ja:['臥位→座位・吸気','入院した心不全。臥位で外頚静脈が怒張、座位で内頚静脈の隆起（ランチシ徴候）、吸気で外頚静脈も隆起'], en:['Supine to sitting, inspiration','Admitted with HF. EJV distended supine; seated, outward IJV wave (Lancisi\'s sign), and EJV fills on inspiration.']},
     {id:'066', ja:['安静時・吸気','労作時の息切れ。安静時は左頚部に静脈性の拍動、深吸気で右にも明瞭に出現。左優位は稀で、右乳がん術後の影響を疑う。心不全'], en:['At rest, inspiration','Exertional dyspnea. Venous pulsation on the left at rest; clear on the right too on inspiration. Prior right breast surgery. HFpEF.']},
     {id:'067', ja:['安静時','肺炎で入院中。影の動きで内頚静脈の陥凹が分かり、重症心不全の合併と診断。光の当たり方で見えにくくなる'], en:['At rest','Admitted with pneumonia. Moving shadows reveal IJV descents: severe HF as well. Lighting can hide them.']},
-    {id:'068', ja:['安静時','下腿浮腫と心不全マーカーの上昇。顎の下の陥凹に加え、耳たぶも拍動（耳ウインクサイン）。心不全'], en:['At rest','Leg edema, raised BNP. Descents below the jaw, and the earlobe pulsates too (winking earlobe sign). HFpEF.']},
+    {id:'068', ja:['安静時','下腿浮腫とBNP上昇。顎の下の陥凹に加え、耳たぶも拍動（耳ウインクサイン）。心不全'], en:['At rest','Leg edema, raised BNP. Descents below the jaw, and the earlobe pulsates too (winking earlobe sign). HFpEF.']},
     {id:'069', ja:['吸気負荷','中等度大動脈弁逆流の慢性心不全。安静時の拍動は頚動脈（コリガン脈）、吸気で鎖骨上窩に静脈の陥凹が出現'], en:['Inspiration','Chronic HF, moderate AR. Pulsation at rest is carotid (Corrigan pulse); venous descents appear on inspiration.']},
     {id:'070', ja:['安静時・吸気','息切れ。内頚静脈の拍動が右より左で明瞭で、吸気後も左優位。Ⅲ音もあり、非代償性心不全'], en:['At rest, inspiration','Dyspnea. IJV pulsation is clearer on the left than the right, even after inspiration. S3 present. Decompensated HF.']},
     {id:'071', ja:['圧迫','慢性心不全の増悪。内頚静脈の隆起は、強く圧迫しても消えない。圧迫で消えない拍動は重症の目安'], en:['Compression','Worsening chronic HF. Outward IJV wave persists despite firm pressure, which suggests more severe HF.']},
@@ -220,7 +221,7 @@ html[lang=en] .sheet .kome:before{content:"*"}
     {id:'083', ja:['安静時','健診で心雑音。両側の頚部が鋭く一瞬で隆起する動脈の拍動（コリガン脈）。大動脈弁逆流'], en:['At rest','Murmur at a check-up. Sharp, instant pulsation on both sides is arterial (Corrigan pulse). Aortic regurgitation.']},
     {id:'084', ja:['座位→臥位','心エコー図の異常で紹介。座位では目立たず、臥位で頚動脈の拍動（コリガン脈）が明瞭。重症の大動脈弁逆流'], en:['Sitting to supine','Referred for an abnormal echo. Little seen seated; clear carotid pulsation (Corrigan pulse) supine. Severe AR.']},
     {id:'085', ja:['吸気負荷','心電図異常と労作時の息切れ。安静時はほぼ拍動なし、深吸気の保持でa波が連続して出現。両心室肥大型心筋症の心不全'], en:['Inspiration','Abnormal ECG, dyspnea on exertion. Little at rest; a waves appear in a row on held inspiration. HF, biventricular HCM.']},
-    {id:'086', ja:['安静時・吸気','慢性閉塞性肺疾患の労作時息切れ。胸鎖乳突筋が発達し、吸気で頚部全体が陥凹（陥没呼吸）。頚静脈の拍動は見えない'], en:['At rest, inspiration','COPD, dyspnea on exertion. Bulky SCM; whole neck retracts on inspiration. No jugular venous pulsation.']},
+    {id:'086', ja:['安静時・吸気','慢性閉塞性肺疾患（COPD）の労作時息切れ。胸鎖乳突筋が発達し、吸気で頚部全体が陥凹（陥没呼吸）。頚静脈の拍動は見えない'], en:['At rest, inspiration','COPD, dyspnea on exertion. Bulky SCM; whole neck retracts on inspiration. No jugular venous pulsation.']},
     {id:'087', ja:['吸気負荷','筋強直性ジストロフィー。胸鎖乳突筋の萎縮により、吸気後に外頚静脈が見える（偽クスマウル徴候）。心不全なし'], en:['Inspiration','Myotonic dystrophy. SCM atrophy makes the EJV visible after inspiration (pseudo-Kussmaul\'s sign). No HF.']},
     {id:'088', ja:['臥位→座位','拡張期雑音、症状なし。頚部の隆起は座位より臥位で明瞭。肘の内側にも強い拍動があり動脈性。中等度の大動脈弁逆流'], en:['Supine to sitting','Diastolic murmur, no symptoms. Neck pulsation clearer supine than seated; strong elbow pulse too, so arterial. Moderate AR.']},
     {id:'089', ja:['吸気・左上肢挙上','拡張型心筋症で心房細動が再発。安静時、吸気、左上肢挙上のいずれでも拍動なし。息切れもⅢ音もなく、増悪ではないと判断'], en:['Inspiration, left arm raise','DCM, recurrent AF. No pulsation at rest, on inspiration or on arm raise. No dyspnea or S3: HF is not worsening.']},
@@ -238,7 +239,7 @@ html[lang=en] .sheet .kome:before{content:"*"}
   ];
   var TEXT = {
     ja:{title:'座位で診る心不全の頚静脈図鑑',n1:'座位で診る心不全の',n2:'頚静脈',n3:'図鑑',hint:'スワイプで次へ',auto:'自動再生',on:'自動再生 オン',off:'自動再生 オフ',turn:'スマホを縦にしてください',list:'一覧',show:'解説を表示',mix:'順番をランダムにする',unmix:'元の順番に戻す',
-      how:'座位でみる頚静脈の評価方法',method:'5-ステップ法',simple:'シンプル頚静脈',url:'https://kenpo.jpn.panasonic.com/kinen/kinen/simple_JVP/index.html',
+      how:'座位でみる頚静脈の評価方法',method:'5-ステップ法',simple:'シンプル頚静脈',here:'ココ',url:'https://kenpo.jpn.panasonic.com/kinen/kinen/simple_JVP/index.html',
       steps:['座位姿勢で右頚部に注目','隆起なら触診で動脈除外','静脈拍動なら重症心不全','拍動がなければ負荷追加','拍動が出現したら心不全'],
       kome:['心不全評価で信頼すべきは右側の内頚静脈で、外頚静脈は基本的に用いない。しかし、心周期の拍動や呼吸性の変動が明瞭な場合や吸気で怒張（クスマウル徴候）の場合は使用可能',
         '座位の頚静脈評価は、右心不全だけでなく、左心不全の指標にもなる。その機序の一つに、左室圧が心室中隔を介して右室に伝わるベルンハイム効果（心室間相互依存）がある',
@@ -247,7 +248,7 @@ html[lang=en] .sheet .kome:before{content:"*"}
         ['友達に紹介','カメラで読み取ると、このアプリが開きます。','https://ponde3110.github.io/seated_jvp_atlas/','qr.png'],
         ['免責事項ほか','頚静脈所見の解釈は必ずしも一義的ではないため、本アプリに掲載された情報に基づいて生じたいかなる損害についても、一切の責任を負いかねます。\n動画はすべて、ご本人からオンライン公開の同意を得て掲載しています。']]},
     en:{title:'Heart Failure JVP Atlas: Seated',n1:'HF, Seated',n2:'JVP',n3:'Atlas',hint:'Swipe up for next',auto:'Autoplay',on:'Autoplay on',off:'Autoplay off',turn:'Please turn your phone upright',list:'All videos',show:'Show notes',mix:'Random order',unmix:'Restore order',
-      how:'How to assess the JVP seated',method:'5-step method',simple:'Simple JVP',url:'https://kenpo.jpn.panasonic.com/kinen/kinen/simple_JVP/index_en.html',
+      how:'How to assess the JVP seated',method:'5-step method',simple:'Simple JVP',here:'here',url:'https://kenpo.jpn.panasonic.com/kinen/kinen/simple_JVP/index_en.html',
       steps:['Seated, look at the right neck','If it bulges, palpate to exclude an artery','Venous pulsation: severe HF','No pulsation: add a stress maneuver','Pulsation appears: HF'],
       kome:['The right internal jugular vein is the reliable one for assessing HF; the external jugular vein is generally not used. It can be used, however, when it clearly pulsates with the cardiac cycle or varies with breathing, or when it distends on inspiration (Kussmaul\'s sign).',
         'Seated JVP assessment reflects left as well as right heart failure. One mechanism is the Bernheim effect, in which left ventricular pressure is transmitted to the right ventricle through the septum (ventricular interdependence).',
@@ -408,8 +409,8 @@ html[lang=en] .sheet .kome:before{content:"*"}
     drawMark(TEXT[l].n1,TEXT[l].n2,TEXT[l].n3); $('name').setAttribute('aria-label',TEXT[l].title);
     var w=$('steps'), T=TEXT[l]; w.innerHTML=''; $('how').setAttribute('aria-label',T.how); $('logo').setAttribute('aria-label',T.how);
     function add(tag,t,to){var n=document.createElement(tag); if(t) n.textContent=t; (to||w).appendChild(n); return n;}
-    var h3=add('h3',T.method+(l==='ja'?'（':' (')), lk=add('a',T.simple,h3); lk.href=T.url; lk.target='_blank'; lk.rel='noopener';
-    h3.appendChild(document.createTextNode(l==='ja'?'）':')'));
+    var h3=add('h3',T.method), sp=add('span',(l==='ja'?'（':' (')+T.simple+(l==='ja'?'→':': '),h3), lk=add('a',T.here,sp); lk.href=T.url; lk.target='_blank'; lk.rel='noopener';
+    sp.appendChild(document.createTextNode(l==='ja'?'）':')'));
     var ol=add('ol'); T.steps.forEach(function(t,i){var li=add('li','',ol); add('b',String(i+1),li); add('span',t,li);});
     T.kome.forEach(function(t){add('p',t).className='kome';});
     var a=$('about'); a.innerHTML='';
