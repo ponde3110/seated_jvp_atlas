@@ -325,7 +325,7 @@ html[lang=en] .sheet .kome:before{content:"*"}
     edge(order[0]);
   }
   /* 先の動画を丸ごと取り込み、最初のコマまで準備しておく。離れた動画は手放す（100本でも軽くするため） */
-  var BACK=1, AHEAD=2, STOCK=4, files={}, loading=false, moved=0;
+  var BACK=1, AHEAD=1, STOCK=4, files={}, loading=false, moved=0, spare=[], blocked=false, seen={x:null,t:0,b:0,at:0,step:0};
   function wrap(i){var n=items.length; return ((i%n)+n)%n;}
   function near(k,back,ahead){var f=wrap(k-cur); return f<=ahead||items.length-f<=back;}
   function kept(id){for(var k=0;k<items.length;k++) if(items[k].v.id===id) return near(k,2,STOCK); return false;}
@@ -341,16 +341,21 @@ html[lang=en] .sheet .kome:before{content:"*"}
     fetch('v/'+id+'.mp4').then(function(q){if(!q.ok) throw 0; return q.blob();}).then(function(d){done(URL.createObjectURL(d));})['catch'](function(){done('x');});
   }
   function ready(){for(var j=cur-BACK;j<=cur+AHEAD;j++){var k=wrap(j); if(k!==cur&&files[items[k].v.id]) attach(k);}}
+  /* 動画の部品は捨てずに使い回す。iPadなどでは、一度タップで再生した部品は次からも止められないため */
+  function make(){
+    var x=document.createElement('video');
+    x.defaultMuted=true; x.muted=true; x.setAttribute('muted',''); x.setAttribute('playsinline',''); x.setAttribute('webkit-playsinline','');
+    x.disableRemotePlayback=true; x.preload='auto';
+    return x;
+  }
   function attach(i){
     var it=items[i]; if(!it||it.video) return;
-    var x=document.createElement('video'), u=files[it.v.id], direct='v/'+it.v.id+'.mp4';
-    x.defaultMuted=true; x.muted=true; x.loop=true; x.setAttribute('muted',''); x.setAttribute('playsinline',''); x.setAttribute('webkit-playsinline','');
-    x.disableRemotePlayback=true; x.preload='auto';
+    var x=spare.pop()||make(), u=files[it.v.id], direct='v/'+it.v.id+'.mp4';
     x.onerror=function(){ if(it.video===x&&x.src.indexOf('blob:')===0){files[it.v.id]='x'; x.src=direct; if(items[cur]===it) start();} };
     x.src=u&&u!=='x'?u:direct;
     x.onended=function(){ended(it,x);};
     x.setAttribute('aria-label',it.v.id+' '+it.v[lang][0]);
-    it.el.insertBefore(x,it.el.querySelector('.melt')||it.play); it.video=x; x.style.transform=it.img.style.transform;
+    x.loop=true; it.el.insertBefore(x,it.el.querySelector('.melt')||it.play); it.video=x; x.style.transform=it.img.style.transform;
     if(i!==cur) prime(it);
   }
   /* 画面の外で一度だけ動かして止め、最初のコマを用意する */
@@ -360,20 +365,50 @@ html[lang=en] .sheet .kome:before{content:"*"}
   }
   function detach(i){
     var it=items[i], x=it.video; if(!x) return;
-    x.onerror=null; x.pause(); x.removeAttribute('src'); x.load();
-    it.el.removeChild(x); it.video=null; it.play.hidden=true;
+    x.onerror=x.onended=null; x.pause(); x.removeAttribute('src'); x.load();
+    it.el.removeChild(x); it.video=null; it.play.hidden=true; spare.push(x);
   }
   /* 再生マークは、少し待って再試行しても本当に止められている時だけ出す */
   function start(again){
     var it=items[cur], x=it&&it.video; if(!x) return;
-    it.play.hidden=true; x.loop=!auto;
+    it.play.hidden=true; x.loop=!auto; blocked=false; seen.at=Date.now();
     var r=x.play();
     if(r&&r['catch']) r['catch'](function(e){
       if(items[cur]!==it||it.video!==x||paused) return;
       if((again||0)<3) setTimeout(function(){if(items[cur]===it&&it.video===x&&x.paused&&!paused) start((again||0)+1);},250);
-      else if(e.name==='NotAllowedError'){it.play.hidden=false;paused=true;noHint();}
+      else if(e.name==='NotAllowedError'){it.play.hidden=false;blocked=true;noHint();}
     });
   }
+  function covered(){return document.hidden||!$('list').hidden||!$('help').hidden||!$('how').hidden;}
+  /* 見張り: 流れているはずの動画が止まっていたら、軽い手当てから順に試して動かす */
+  function watch(){
+    var it=items[cur], x=it&&it.video, now=Date.now(), b; if(!x||paused||covered()||x.ended){seen.at=now; return;}
+    b=x.buffered.length?x.buffered.end(x.buffered.length-1):0;
+    if(seen.x!==x||seen.id!==it.v.id){seen={x:x,id:it.v.id,t:x.currentTime,b:b,at:now,step:0}; return;}
+    if(x.currentTime!==seen.t&&!x.paused){seen.t=x.currentTime; seen.b=b; seen.at=now; seen.step=0; blocked=false; it.play.hidden=true; return;}
+    if(blocked){ /* 端末に止められている間も、静かに試し続ける */
+      if(now-seen.at>2000){seen.at=now; var r=x.play(); if(r&&r['catch']) r['catch'](function(){});}
+      return;
+    }
+    if(b!==seen.b){seen.b=b; seen.at=now; return;}
+    if(now-seen.at<(x.paused||x.readyState>2?900:6000)) return;
+    seen.step++;
+    if(seen.step>1&&seen.step<5){ /* 読み込み直す */
+      if(x.src.indexOf('blob:')===0) files[it.v.id]='x';
+      x.src='v/'+it.v.id+'.mp4'; x.load();
+    } else if(seen.step>4){it.play.hidden=false; blocked=true; seen.at=now; return;}
+    else x.pause();
+    start();
+  }
+  setInterval(watch,300);
+  /* 端末に止められている時は、タップの機会に手持ちの部品をまとめて再生できるようにする */
+  function unlock(){
+    if(!blocked) return;
+    while(spare.length+items.filter(function(it){return it.video;}).length<BACK+AHEAD+2) spare.push(make());
+    spare.forEach(function(x){x.load();});
+    items.forEach(function(it,k){if(it.video&&k!==cur) prime(it);});
+  }
+  document.addEventListener('click',unlock,true);
   /* 自動再生: 最後まで流れたら次へ。8秒未満の動画は、解説を読めるよう2回流す */
   function ended(it,x){
     if(!auto||items[cur]!==it||it.video!==x||paused) return;
@@ -553,6 +588,7 @@ html[lang=en] .sheet .kome:before{content:"*"}
     else if(e.key==='ArrowUp'){e.preventDefault();go(cur-1,true);}
     else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle();}
   });
+  window.addEventListener('pageshow',function(){if(items.length&&!paused&&!covered()) start();});
   document.addEventListener('visibilitychange',function(){
     awake();
     if(!document.hidden&&!paused&&$('list').hidden&&$('help').hidden&&$('how').hidden) start();
