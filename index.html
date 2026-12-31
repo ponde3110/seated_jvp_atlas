@@ -410,7 +410,7 @@ html[lang=en] .sheet .kome:before{content:"*"}
     document.body.appendChild(log);
     setInterval(function(){
       var it=items[cur], x=it&&it.video, q=x&&x.getVideoPlaybackQuality?x.getVideoPlaybackQuality().totalVideoFrames:'-';
-      log.textContent='v3 '+(IOS?'iOS':'other')+' | '+(x?'paused:'+x.paused+' time:'+x.currentTime.toFixed(2)+' ready:'+x.readyState+' net:'+x.networkState+' frames:'+q+' buf:'+(x.buffered.length?x.buffered.end(0).toFixed(1):0)+' err:'+(x.error?x.error.code:0)+' '+x.src.slice(0,4)+' size:'+x.videoWidth+'x'+x.videoHeight:'no video')+' | step:'+seen.step+' blocked:'+blocked+' | '+navigator.userAgent;
+      log.textContent='v4 '+(IOS?'iOS':'other')+' | '+(x?'paused:'+x.paused+' time:'+x.currentTime.toFixed(2)+' ready:'+x.readyState+' net:'+x.networkState+' frames:'+q+' buf:'+(x.buffered.length?x.buffered.end(0).toFixed(1):0)+' err:'+(x.error?x.error.code:0)+' '+x.src.slice(0,4)+' size:'+x.videoWidth+'x'+x.videoHeight:'no video')+' | step:'+seen.step+' blocked:'+blocked+' | '+navigator.userAgent;
     },300);
   }
   /* 端末に止められている時は、タップの機会に手持ちの部品をまとめて再生できるようにする */
@@ -554,13 +554,34 @@ html[lang=en] .sheet .kome:before{content:"*"}
     if(Math.abs(y-k)<.06) feed.scrollTop=(cur+1)*h;
     else {clearTimeout(settle); settle=setTimeout(home,120);}
   }
+  /* 端末を回した時: 大きさが落ち着くまで症例を変えず、同じ症例の位置へ合わせ直す */
+  var turns=[], shape='';
+  function box(){return feed.clientWidth+'x'+tall();}
+  function align(){var y=(cur+1)*tall(); if(Math.abs(feed.scrollTop-y)>1) feed.scrollTop=y;}
+  function still(){turns.forEach(clearTimeout); turns=[]; shape=box();}
+  function turn(){
+    if(cur<0) return;
+    still(); clearTimeout(settle); label(); raiseAll(); align();
+    turns=[60,150,300,500,800,1200].map(function(t,k){return setTimeout(function(){
+      if(shape!==box()){turn(); return;}
+      align();
+      if(k===5){turns=[]; raiseAll(); if(!paused&&!covered()) start();}
+    },t);});
+  }
+  setInterval(function(){ /* 指を離して止まっているのに位置がずれていれば直す */
+    if(cur<0||held||turns.length) return;
+    if(shape!==box()) turn(); else if(Date.now()-moved>600) align();
+  },400);
   feed.addEventListener('scroll',function(){
+    if(cur>=0&&!held&&shape&&shape!==box()) turn();
+    if(turns.length) return;
     moved=Date.now(); if(calm) later(); select(wrap(Math.round(feed.scrollTop/tall())-1));
     clearTimeout(settle); settle=setTimeout(home,90);
   });
-  feed.addEventListener('touchstart',function(){held=true; home();},{passive:true});
+  feed.addEventListener('touchstart',function(){held=true; still(); home();},{passive:true});
   ['touchend','touchcancel'].forEach(function(n){feed.addEventListener(n,function(e){held=e.touches.length>0;},{passive:true});});
-  window.addEventListener('resize',function(){feed.scrollTop=(cur+1)*tall(); if(cur>=0) label(); raiseAll();});
+  window.addEventListener('resize',turn);
+  window.addEventListener('orientationchange',turn);
 
   function open(id){
     if(items[cur]&&items[cur].video) items[cur].video.pause();
@@ -616,7 +637,7 @@ html[lang=en] .sheet .kome:before{content:"*"}
   setLang(lang); build();
   var last=load('jvp-last'), first=0;
   order.forEach(function(v,i){if(v.id===last) first=i;});
-  go(first);
+  go(first); shape=box();
 })();
 </script>
 </body>
