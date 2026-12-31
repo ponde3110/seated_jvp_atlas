@@ -45,7 +45,8 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
 #logo svg{display:block;width:100%;height:100%}
 #shade{position:absolute;top:0;left:0;right:0;height:110px;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:none}
 #name{position:absolute;top:8px;left:63px;height:44px;text-align:left;line-height:1;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.9)}
-#mark{display:block;height:44px;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+#mark{display:block;height:44px;overflow:visible}
+#mark g{filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
 @media (max-width:359px){#lang button{padding:0 6px!important;font-size:12px!important}#lang{right:6px!important}}
 #lang{position:absolute;top:8px;right:10px;display:flex}
 #lang button{position:relative;z-index:0;height:44px;padding:0 14px;font-size:14px;font-weight:700;line-height:1}
@@ -318,11 +319,10 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
     var m=c.measureText(t), ok=typeof m.actualBoundingBoxAscent==='number';
     return {l:ok?-m.actualBoundingBoxLeft/100:0, r:(ok?m.actualBoundingBoxRight:m.width)/100, a:ok?m.actualBoundingBoxAscent/100:.75, d:ok?m.actualBoundingBoxDescent/100:0};
   }
-  /* 「図鑑」を載せる小さな本: 裏表紙、紙の束、表紙、背の順に重ねる */
+  /* 「図鑑」を載せる平らな本の表紙: 赤い表紙と、背の側の金色の線 */
   function book(x,y,w,h,v){
     function R(a,b,c,d,r,f){return '<rect x="'+a.toFixed(2)+'" y="'+b.toFixed(2)+'" width="'+c.toFixed(2)+'" height="'+d.toFixed(2)+'" rx="'+r+'" fill="'+f+'"/>';}
-    return R(x,y+1,w+2.6,h+2.6,3,'#7d1a0e')+R(x+1,y+1,w+.6,h+1.4,1.5,'#fff3dc')+R(x,y,w,h,2.5,'#c8321f')+
-      R(x,y,v,h,2,'#8f2012')+R(x+v,y+.6,.9,h-1.2,0,'#f3c96b');
+    return R(x,y,w,h,3,'#c8321f')+R(x+v,y+.6,.9,h-1.2,0,'#f3c96b');
   }
   function drawMark(t1,t2,t3){
     var H=44, body=35.4, n=.93, gap=5, p=ink(t1,700), q=ink(t2,900), z=ink(t3,900), D=.86, px=.24, py=.2, sp=.26, sv=.2;
@@ -331,9 +331,9 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
     var by=mid+s*(q.a-q.d)/2, bx=W-s*bw, zy=mid+s*D*(z.a-z.d)/2;
     function T(x,y,size,wt,t){return '<text x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" font-size="'+size.toFixed(2)+'" font-weight="'+wt+'" fill="#fff">'+t+'</text>';}
     var m=$('mark'); m.setAttribute('width',W.toFixed(1)); m.setAttribute('viewBox','0 0 '+W.toFixed(1)+' '+H);
-    m.innerHTML=T(-p.l*f,top+p.a*f,f,700,t1)+T(-q.l*s,by,s,900,t2)+
+    m.innerHTML='<g>'+T(-p.l*f,top+p.a*f,f,700,t1)+T(-q.l*s,by,s,900,t2)+'</g>'+
       book(bx,mid-s*bh/2,s*bw,s*bh,s*sv)+
-      T(bx+s*(sv+bw)/2,zy,s*D,900,t3).replace('<text','<text text-anchor="middle"');
+      T(bx+s*(sv+bw)/2,zy,s*D,900,t3).replace('<text','<text text-anchor="middle" style="text-shadow:none"');
   }
   function setLang(l){
     lang=l; save('jvp-lang',l); document.documentElement.lang=l; document.title=TEXT[l].title;
