@@ -211,7 +211,7 @@ html[lang=en] .sheet .kome:before{content:"*"}
     {id:'073', ja:['安静時・吸気','収縮性心膜炎。拡張期の急な陥凹（フリードライヒ徴候）と吸気での怒張（クスマウル徴候）。心不全はおおむね代償'], en:['At rest, inspiration','Constrictive pericarditis. Steep y descent (Friedreich) and distension on inspiration (Kussmaul). HF largely compensated.']},
     {id:'074', ja:['吸気負荷','息切れが悪化した慢性左心不全。安静時は拍動なし、吸気保持で陥凹が出現。通常と異なりy谷が優位'], en:['Inspiration','Chronic left HF, worsening dyspnea. None at rest; descents on held inspiration, with an unusually dominant y descent.']},
     {id:'075', ja:['安静時・吸気','慢性心不全の増悪。外頚静脈は自然な吸気でつぶれ、深吸気の保持では怒張。内頚静脈と前頚静脈の拍動も見える'], en:['At rest, inspiration','Worsening chronic HF. EJV collapses on normal inspiration but distends on held deep inspiration. IJV and AJV also pulsate.']},
-    {id:'076', ja:['座位→臥位','息切れ。座位では吸気でも拍動なし、臥位で外頚静脈が怒張。Ⅲ音もあり非代償性左心不全。座位の陰性だけで否定しない'], en:['Sitting to supine','Dyspnea. None seated, even on inspiration; EJV distended supine, S3 heard. HF: a negative seated exam does not exclude it.']},
+    {id:'076', ja:['座位→臥位','息切れ。座位では吸気でも拍動なし、臥位で外頚静脈が怒張。Ⅲ音もあり非代償性左心不全。座位の陰性だけで否定しない。脱衣など襟元もしっかり確認'], en:['Sitting to supine','Dyspnea. None seated, even on inspiration; EJV distended supine, S3 heard. HF: a negative seated exam does not exclude it. Loosen clothing to see the whole neckline.']},
     {id:'077', ja:['前屈負荷','入院中の心不全。前かがみがつらいと訴え、前屈で内頚静脈の拍動が隆起に増強。不規則なのは期外収縮のため'], en:['Bending forward','Inpatient with HF, unwell when bending. IJV pulsation becomes outward and stronger. Irregular because of premature beats.']},
     {id:'078', ja:['吸気負荷','体重が増えた慢性左心不全。自然な吸気だけでも鎖骨上窩に拍動が出現し、深吸気保持で外頚静脈が怒張。軽度の増悪'], en:['Inspiration','Chronic left HF, weight gain. Pulsation appears even on natural inspiration; EJV distends on held breath. Mild worsening.']},
     {id:'079', ja:['吸気負荷','薬を自己中断して増悪した慢性心不全。安静時は拍動なし、吸気保持で外頚静脈と前頚静脈が怒張'], en:['Inspiration','Chronic HF, worse after stopping medication. None at rest; EJV and anterior jugular vein distend on held inspiration.']},
@@ -266,7 +266,10 @@ html[lang=en] .sheet .kome:before{content:"*"}
 
   /* 映像に焼き込まれた文字の下端（映像の高さに対する％）。解説と重なる時だけ、映像を上へずらす */
   var CAP={'002':81,'003':81,'005':82,'006':75,'007':83,'008':84,'010':83,'011':83,'013':83,'014':82,'015':93,'016':83,'017':82,'019':75,'020':75,'021':83,'022':83,'023':85,'024':83,'025':72,'026':83,'027':81,'028':75,'029':74,'032':77,'033':74,'034':81,'035':75,'036':83,'037':89,'038':89,'039':92,'040':96,'041':94,'042':81,'043':88,'045':78,'047':80,'048':84,'051':85,'052':87,'053':81,'054':74,'055':91,'056':75,'057':83,'058':83,'059':98,'060':86,'061':95,'062':84,'063':89,'065':92,'066':94,'067':74,'068':75,'069':82,'070':63,'072':72,'073':76,'075':98,'076':87,'077':96,'078':95,'079':97,'080':89,'081':95,'082':81,'084':94,'085':83,'086':74,'087':95,'088':99,'089':82,'091':76,'092':88,'093':76,'095':88,'096':77,'097':69,'098':98,'099':80,'100':75}, probe=null;
+  /* 上端に文字がある動画は、題字の下まで映像を下げる（文字の上端の％） */
+  var CAPT={'074':5};
   function lift(v){
+    if(CAPT[v.id]){var H=tall(), V=Math.min(H,feed.clientWidth*16/9); return -Math.max(0,Math.ceil(60-(H-V)/2-V*CAPT[v.id]/100));}
     if(!CAP[v.id]) return 0;
     if(!probe){
       probe=$('bar').cloneNode(true); probe.id='probe'; probe.setAttribute('aria-hidden','true');
@@ -279,7 +282,7 @@ html[lang=en] .sheet .kome:before{content:"*"}
     var vh=Math.min(h,w*16/9), text=(h-vh)/2+vh*CAP[v.id]/100, top=h-10-q('label').offsetHeight;
     return Math.max(0,Math.ceil(text+4-top));
   }
-  function raise(el,v){var d=lift(v); Array.prototype.forEach.call(el.querySelectorAll('img,video'),function(n){n.style.transform=d?'translateY(-'+d+'px)':'';});}
+  function raise(el,v){var d=lift(v); Array.prototype.forEach.call(el.querySelectorAll('img,video'),function(n){n.style.transform=d?'translateY('+(-d)+'px)':'';});}
   function raiseAll(){
     items.forEach(function(it,k){if(near(k,3,5)) raise(it.el,it.v);});
     if(items.length){raise(feed.firstElementChild,order[order.length-1]); raise(feed.lastElementChild,order[0]);}
