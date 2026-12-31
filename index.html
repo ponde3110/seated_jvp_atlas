@@ -42,15 +42,14 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
 #side .ic svg{width:16px;height:16px}
 #side #auto svg{width:22px;height:22px}
 #side #auto[aria-pressed=true]:before{background:#c8321f}
-#num,#cond{position:relative;top:3px;vertical-align:middle}
-#cond{line-height:1.5}
+#num,#cond{position:relative}
 #bar #label,#probe .p-label{min-height:34px}
 #label:before{content:"";float:right;width:122px;height:34px}
 #label{flex:1;text-align:left;text-shadow:0 1px 3px #000;min-width:0}
 .sign{display:inline-block;width:1.1em;height:.74em;margin:0 .06em;vertical-align:-.03em;line-height:0}
 .sign.up{width:.68em;height:1em;vertical-align:-.12em}
 .sign svg{display:block;width:100%;height:100%}
-#note{display:block;clear:both;font-size:14px;line-height:1.5;margin-top:2px}
+#note{display:block;font-size:14px;line-height:1.5;margin-top:2px}
 #logo{position:absolute;top:8px;left:10px;width:44px;height:44px;border-radius:11px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.5)}
 #logo svg{display:block;width:100%;height:100%}
 #shade{position:absolute;top:0;left:0;right:0;height:110px;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:none}
@@ -65,10 +64,8 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
 #lang button[aria-pressed=true]{color:#111}
 #lang button[aria-pressed=true]:before{background:#fff}
 #lang button:focus-visible{outline-offset:-4px}
-#num{font-size:14px;margin-right:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
-#cond{font-size:14px;font-weight:700}
-#num.maru{display:inline-block;box-sizing:border-box;width:25px;height:25px;margin-right:8px;border:1.5px solid #fff;border-radius:50%;font-size:12px;font-weight:700;line-height:22px;text-align:center;letter-spacing:-.02em}
-#num.maru.san{font-size:10px;letter-spacing:-.04em}
+#num{font-size:15px;margin-right:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#cond{font-size:20px;font-weight:700}
 .ic{width:44px;height:44px;margin-left:8px;border-radius:50%;background:rgba(0,0,0,.5)!important;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
 .ic svg{width:22px;height:22px;display:block}
 #hint{position:absolute;left:0;right:0;top:36%;transform:translateY(-50%);text-align:center;pointer-events:none;transition:opacity .4s}
@@ -286,7 +283,7 @@ html[lang=en] .sheet .kome:before{content:"*"}
       $('bar').parentNode.appendChild(probe);
     }
     var q=function(n){return probe.querySelector('.p-'+n);}, t=v[lang], w=feed.clientWidth, h=tall();
-    number(q('num'),order.indexOf(v)+1); q('cond').textContent=showCond?t[0]:TEXT[lang].show; write(q('note'),showCond?t[1]:'');
+    q('num').textContent='No. '+(order.indexOf(v)+1); q('cond').textContent=showCond?t[0]:TEXT[lang].show; write(q('note'),showCond?t[1]:'');
     var vh=Math.min(h,w*16/9), text=(h-vh)/2+vh*CAP[v.id]/100, top=h-10-q('label').offsetHeight;
     var up=Math.max(0,Math.ceil(text+10-top)), a=MARK[v.id]/100, m=(h-vh)/2;
     size=1;
@@ -420,15 +417,9 @@ html[lang=en] .sheet .kome:before{content:"*"}
       n.appendChild(g);
     });
   }
-  /* 番号: 日本語は丸囲み、英語は No. */
-  function number(n,k){
-    var m=lang==='ja'; n.textContent=m?k:'No. '+k;
-    if(m) n.classList.add('maru'); else n.classList.remove('maru');
-    if(m&&k>99) n.classList.add('san'); else n.classList.remove('san');
-  }
   function label(){
     var t=order[cur][lang];
-    number($('num'),cur+1);
+    $('num').textContent='No. '+(cur+1);
     $('cond').textContent=showCond?t[0]:TEXT[lang].show;
     $('cond').style.opacity=showCond?1:.75;
     write($('note'),showCond?t[1]:'');
