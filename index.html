@@ -85,12 +85,21 @@ button:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
 .sheet p{margin:0}
 .qr{width:180px;height:180px;margin:10px 0 4px;border-radius:8px;background:#fff}
 .sheet a{color:#5eb0ff;word-break:break-all;display:inline-block;padding:4px 0}
-#steps h3 span{color:#fff}
+#steps h3{font-size:18px;margin-top:28px}
+#steps h3:first-child{margin-top:8px}
+#steps h3 span{display:block;color:#fff;font-size:15px}
+.loads{margin-top:10px;padding:16px 6px 12px;border-radius:12px;background:#fff;color:#111;max-width:560px}
+.loads img{display:block;width:100%}
+.loads div{display:flex;margin:4px 0 22px;font-size:13px;font-size:min(13px,3.4vw);line-height:1.35;text-align:center}
+.loads div:last-child{margin-bottom:0}
+.loads div>*{flex:1 1 0;min-width:0;font-weight:500}
+.loads div>b{color:#c0504d;font-weight:700}
+.sheet .best{margin-top:12px;font-size:17px;font-weight:700;line-height:1.5}
 #steps a{padding:6px 4px;margin:0 -2px}
 .sheet ol{margin:6px 0 0;padding:0;list-style:none}
 .sheet li{display:flex;align-items:center;margin-top:10px;font-size:18px;font-weight:700;line-height:1.4}
 .sheet li b{flex:none;width:30px;height:30px;margin-right:12px;border-radius:50%;background:#c8321f;text-align:center;line-height:30px;font-size:16px}
-.sheet .kome{position:relative;margin-top:18px;padding-left:1.3em;font-size:15px;line-height:1.7}
+.sheet .kome{position:relative;margin-top:12px;padding-left:1.3em;font-size:15px;line-height:1.7}
 .sheet .kome:before{content:"※";position:absolute;left:0}
 html[lang=en] .sheet .kome:before{content:"*"}
 #kinds{display:flex;flex-wrap:wrap;margin:0 -4px 14px}
@@ -248,8 +257,9 @@ html[lang=en] .sheet .kome:before{content:"*"}
   ];
   var TEXT = {
     ja:{title:'座位で診る心不全の頚静脈図鑑',n1:'座位で診る心不全の',n2:'頚静脈',n3:'図鑑',hint:'上にスワイプで次へ',modes:['自動再生なし','自動再生（連続）','自動再生（ランダム）'],turn:'スマホを縦にしてください',list:'一覧',show:'解説を表示',
-      how:'座位でみる頚静脈の評価方法',method:'5-ステップ法',simple:'シンプル頚静脈',here:'ココ',url:'https://kenpo.jpn.panasonic.com/kinen/kinen/simple_JVP/index.html',
+      how:'座位で診る心不全の頚静脈評価',method:'実際：5ステップ法',simple:'シンプル頚静脈',here:'ココ',url:'https://kenpo.jpn.panasonic.com/kinen/kinen/simple_JVP/index.html',
       steps:['座位姿勢で右頚部に注目','隆起なら触診で動脈除外','静脈拍動なら重症心不全','拍動がなければ負荷追加','拍動が出現したら心不全'],
+      load:'負荷方法',loads:['安静','吸気','歩行','蹲踞','立ち上がり','前屈','左上肢挙上','2つの組み合わせ','3つの組み合わせ'],best:'一番汎用性があるのは吸気負荷',care:'注意点',
       kome:['心不全評価で信頼すべきは右側の内頚静脈で、外頚静脈は基本的に用いない。しかし、心周期の拍動や呼吸性の変動が明瞭な場合や吸気で怒張（クスマウル徴候）の場合は使用可能',
         '座位の頚静脈評価は、右心不全だけでなく、左心不全の指標にもなる。その機序の一つに、左室圧が心室中隔を介して右室に伝わるベルンハイム効果（心室間相互依存）がある',
         '静脈性拍動は基本的に陥凹であるが、重症化すれば隆起に転じる。一方、動脈性拍動は隆起だけ。各種負荷で変化が見られれば静脈性。静脈性はよほど重症でなければ用手的圧迫で消失'],
@@ -257,8 +267,9 @@ html[lang=en] .sheet .kome:before{content:"*"}
         ['友達に紹介','カメラで読み取ると、このアプリが開きます。','https://ponde3110.github.io/seated_jvp_atlas/','qr.png'],
         ['免責事項ほか','頚静脈所見の解釈は必ずしも一義的ではないため、本アプリに掲載された情報に基づいて生じたいかなる損害についても、一切の責任を負いかねます。\n動画はすべて、ご本人からオンライン公開の同意を得て掲載しています。']]},
     en:{title:'Heart Failure JVP Atlas: Seated',n1:'HF, Seated',n2:'JVP',n3:'Atlas',hint:'Swipe up for next',modes:['Autoplay off','Autoplay: in order','Autoplay: random'],turn:'Please turn your phone upright',list:'All videos',show:'Show notes',
-      how:'How to assess the JVP seated',method:'5-step method',simple:'Simple JVP',here:'here',url:'https://kenpo.jpn.panasonic.com/kinen/kinen/simple_JVP/index_en.html',
+      how:'Seated JVP assessment in HF',method:'In practice: 5-step method',simple:'Simple JVP',here:'here',url:'https://kenpo.jpn.panasonic.com/kinen/kinen/simple_JVP/index_en.html',
       steps:['Seated, look at the right neck','If it bulges, palpate to exclude an artery','Venous pulsation: severe HF','No pulsation: add a stress maneuver','Pulsation appears: HF'],
+      load:'Stress maneuvers',loads:['Rest','Inspiration','Walking','Squatting','Standing up','Bending forward','Left arm raise','Two combined','Three combined'],best:'Inspiration is the most versatile maneuver',care:'Points to note',
       kome:['The right internal jugular vein is the reliable one for assessing HF; the external jugular vein is generally not used. It can be used, however, when it clearly pulsates with the cardiac cycle or varies with breathing, or when it distends on inspiration (Kussmaul\'s sign).',
         'Seated JVP assessment reflects left as well as right heart failure. One mechanism is the Bernheim effect, in which left ventricular pressure is transmitted to the right ventricle through the septum (ventricular interdependence).',
         'Venous pulsation is basically an inward movement but turns outward as HF becomes severe, whereas arterial pulsation is only outward. A change with any stress maneuver means it is venous. Venous pulsation disappears with manual compression unless HF is very severe.'],
@@ -536,6 +547,13 @@ html[lang=en] .sheet .kome:before{content:"*"}
     var h3=add('h3',T.method), sp=add('span',(l==='ja'?'（':' (')+T.simple+(l==='ja'?'→':': '),h3), lk=add('a',T.here,sp); lk.href=T.url; lk.target='_blank'; lk.rel='noopener';
     sp.appendChild(document.createTextNode(l==='ja'?'）':')'));
     var ol=add('ol'); T.steps.forEach(function(t,i){var li=add('li','',ol); add('b',String(i+1),li); add('span',t,li);});
+    add('h3',T.load); var fig=add('div'); fig.className='loads';
+    [0,1,2].forEach(function(r){
+      var g=add('img','',fig); g.src='load'+(r+1)+'.png'; g.alt='';
+      var d=add('div','',fig); T.loads.slice(r*3,r*3+3).forEach(function(t,k){add(r===0&&k<2?'b':'span',t,d);});
+    });
+    add('p',T.best).className='best';
+    add('h3',T.care);
     T.kome.forEach(function(t){add('p',t).className='kome';});
     var a=$('about'); a.innerHTML='';
     TEXT[l].about.forEach(function(x){
